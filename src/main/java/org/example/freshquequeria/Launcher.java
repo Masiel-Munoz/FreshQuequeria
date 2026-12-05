@@ -7,4 +7,3 @@ public class Launcher {
         Application.launch(HelloApplication.class, args);
     }
 }
-//Hola Masiii, este es sólo un mensaje para verificar que cloné bien el Proyecto en GitHub. :D/
