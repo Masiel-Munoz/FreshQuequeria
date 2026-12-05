@@ -29,7 +29,7 @@ public class Cupcake extends Producto{
 
     @Override
     public String getTipo() {
-        return "";
+        return "Cupcake";
     }
 }
 
