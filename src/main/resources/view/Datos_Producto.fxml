@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="555.0" prefWidth="472.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <TextField layoutX="14.0" layoutY="73.0" prefHeight="26.0" prefWidth="212.0" promptText="ejemplo: QQ-47" />
+      <Label layoutX="14.0" layoutY="49.0" text="Codigo de orden:">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Label>
+      <ComboBox layoutX="22.0" layoutY="213.0" prefWidth="150.0" promptText="Tipo de Horneado" />
+      <DatePicker layoutX="253.0" layoutY="73.0" prefHeight="26.0" prefWidth="197.0" />
+      <CheckBox layoutX="23.0" layoutY="120.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="74.0" text="Delivery" />
+      <Label layoutX="253.0" layoutY="49.0" text="Fecha de entrega:">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Label>
+      <TextField layoutX="252.0" layoutY="151.0" prefHeight="26.0" prefWidth="198.0" promptText="Ejemplo: 10:30" />
+      <Label layoutX="253.0" layoutY="133.0" text="Fecha de entrega:">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Label>
+      <Label layoutX="252.0" layoutY="99.0" prefHeight="15.0" prefWidth="142.0" text="Minimo: 2 dias despues de hoy,">
+         <font>
+            <Font size="10.0" />
+         </font>
+      </Label>
+      <Label layoutX="252.0" layoutY="111.0" text="Maximo 30 dias despues de hoy">
+         <font>
+            <Font size="10.0" />
+         </font>
+      </Label>
+      <TextField layoutX="249.0" layoutY="213.0" prefHeight="26.0" prefWidth="198.0" promptText="Ejemplo: 12.318.340-k" />
+      <VBox layoutX="15.0" layoutY="153.0" prefHeight="55.0" prefWidth="205.0">
+         <children>
+            <Label text="Direccion:">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font>
+            </Label>
+            <TextField promptText="Ejemplo: Calle bulmes 372" />
+         </children>
+      </VBox>
+      <Label layoutX="249.0" layoutY="192.0" text="Rut cliente :">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Label>
+      <Button layoutX="352.0" layoutY="189.0" mnemonicParsing="false" prefHeight="15.0" prefWidth="84.0" text="Crear cliente">
+         <font>
+            <Font size="10.0" />
+         </font>
+      </Button>
+      <HBox layoutX="20.0" layoutY="259.0" prefHeight="91.0" prefWidth="442.0">
+         <children>
+            <VBox prefHeight="118.0" prefWidth="150.0">
+               <children>
+                  <Label text="Datos de Brownie:">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font>
+                  </Label>
+                  <Label text="Porcentaje de chocolate:" />
+                  <TextField prefHeight="34.0" prefWidth="154.0" promptText="Minimo 50, Maximo 85" />
+               </children>
+            </VBox>
+            <Label text="        " />
+            <VBox prefHeight="104.0" prefWidth="136.0">
+               <children>
+                  <Label text="       ">
+                     <font>
+                        <Font size="23.0" />
+                     </font>
+                  </Label>
+                  <ComboBox prefWidth="150.0" promptText="Tipo de brownie" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+      <Label layoutX="10.0" layoutY="10.0" text="       " />
+      <Label layoutX="10.0" layoutY="10.0" text="       ">
+         <font>
+            <Font size="7.0" />
+         </font>
+      </Label>
+      <Label layoutX="20.0" layoutY="11.0" text="Nueva orden/Editar Orden">
+         <font>
+            <Font name="System Bold" size="15.0" />
+         </font>
+      </Label>
+      <HBox layoutX="20.0" layoutY="428.0" prefHeight="91.0" prefWidth="442.0">
+         <children>
+            <VBox prefHeight="118.0" prefWidth="150.0">
+               <children>
+                  <Label text="Datos de Queque:">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font>
+                  </Label>
+                  <Label text="       ">
+                     <font>
+                        <Font size="1.0" />
+                     </font>
+                  </Label>
+                  <Label text="Sabor principal:" />
+                  <TextField promptText="Ejemplo: Vainilla" />
+                  <Label />
+               </children>
+            </VBox>
+            <Label text="       ">
+               <font>
+                  <Font size="7.0" />
+               </font>
+            </Label>
+            <VBox prefHeight="104.0" prefWidth="183.0">
+               <children>
+                  <Label text="       ">
+                     <font>
+                        <Font size="25.0" />
+                     </font>
+                  </Label>
+                  <ComboBox prefHeight="26.0" prefWidth="169.0" promptText="Complemento interno" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+      <HBox layoutX="20.0" layoutY="350.0" prefHeight="78.0" prefWidth="442.0">
+         <children>
+            <VBox prefHeight="118.0" prefWidth="130.0">
+               <children>
+                  <Label text="Datos de Cupcake:">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font>
+                  </Label>
+                  <ComboBox prefHeight="26.0" prefWidth="135.0" promptText="Sabor base" />
+                  <Label />
+                  <Label />
+               </children>
+            </VBox>
+            <Label text="       ">
+               <font>
+                  <Font size="7.0" />
+               </font>
+            </Label>
+            <VBox prefHeight="83.0" prefWidth="100.0">
+               <children>
+                  <Label text="       " />
+                  <CheckBox mnemonicParsing="false" text="Decorado" />
+                  <Label text="       ">
+                     <font>
+                        <Font size="7.0" />
+                     </font>
+                  </Label>
+                  <CheckBox mnemonicParsing="false" text="Relleno " />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+      <VBox layoutX="-132.0" layoutY="305.0" prefHeight="200.0" prefWidth="100.0" />
+      <Button layoutX="20.0" layoutY="507.0" mnemonicParsing="false" text="Guardar" />
+   </children>
+</AnchorPane>
