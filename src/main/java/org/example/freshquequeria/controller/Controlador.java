@@ -1,9 +1,9 @@
-package org.example.freshquequeria;
+package org.example.freshquequeria.controller;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 
-public class HelloController {
+public class Controlador {
     @FXML
     private Label welcomeText;
 
@@ -12,3 +12,12 @@ public class HelloController {
         welcomeText.setText("Welcome to JavaFX Application!");
     }
 }
+
+/*
+
+public class HelloController {
+
+
+
+}
+ */
