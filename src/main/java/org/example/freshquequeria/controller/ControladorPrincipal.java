@@ -1,5 +1,6 @@
 package org.example.freshquequeria.controller;
 
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
@@ -18,6 +19,10 @@ public class ControladorPrincipal {
         catch (IOException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    @FXML private void salir() {
+         Platform.exit();
     }
 }
 
