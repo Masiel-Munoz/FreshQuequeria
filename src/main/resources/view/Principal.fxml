@@ -18,12 +18,16 @@
       <MenuBar fx:id="MenuBar" layoutY="-1.0" prefHeight="30.0" prefWidth="640.0">
         <menus>
             <Menu mnemonicParsing="false" text="Nueva Orden" >
+                <MenuItem text="Datos de Producto" onAction="#datosProducto"/>
             </Menu>
             <Menu mnemonicParsing="false" text="Nuevo Cliente">
+                <MenuItem text="Datos de Cliente" onAction="#datosCliente"/>
             </Menu>
             <Menu mnemonicParsing="false" text="Ver Clientes">
+                <MenuItem text="Tabla de Clientes" onAction="#verClientes"/>
             </Menu>
-            <Menu text="Salir"> <items> <MenuItem text="Salir" onAction="#salir"/></items>
+            <Menu text="Salir">
+                <MenuItem text="Salir" onAction="#salir"/>
             </Menu>
         </menus>
       </MenuBar>

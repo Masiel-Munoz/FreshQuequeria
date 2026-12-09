@@ -21,8 +21,20 @@ public class ControladorPrincipal {
         }
     }
 
+    @FXML private void datosProducto(){
+        abrir("Datos_Producto", "Test1");
+    }
+
+    @FXML private void datosCliente(){
+        abrir("Datos_Cliente", "Test2");
+    }
+
+    @FXML private void verClientes(){
+        abrir("Ver_Clientes", "Test3");
+    }
+
     @FXML private void salir() {
-         Platform.exit();
+        Platform.exit();
     }
 }
 
