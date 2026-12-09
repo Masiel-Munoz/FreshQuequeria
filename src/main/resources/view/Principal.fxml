@@ -12,17 +12,18 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="400" maxWidth="640" minHeight="400" minWidth="640" prefHeight="402.0" prefWidth="638.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.freshquequeria.controller.Controlador">
+<?import com.sun.javafx.scene.control.ContextMenuContent.ArrowMenuItem?>
+<AnchorPane maxHeight="400" maxWidth="640" minHeight="400" minWidth="640" prefHeight="402.0" prefWidth="638.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.freshquequeria.controller.ControladorPrincipal">
    <children>
       <MenuBar fx:id="MenuBar" layoutY="-1.0" prefHeight="30.0" prefWidth="640.0">
         <menus>
-            <Menu mnemonicParsing="false" text="Nueva Orden">
+            <Menu mnemonicParsing="false" text="Nueva Orden" >
             </Menu>
             <Menu mnemonicParsing="false" text="Nuevo Cliente">
             </Menu>
             <Menu mnemonicParsing="false" text="Ver Clientes">
             </Menu>
-            <Menu mnemonicParsing="false" text="Salir">
+            <Menu text="Salir"> <items> <MenuItem text="Salir" onAction="#salir"/></items>
             </Menu>
         </menus>
       </MenuBar>
