@@ -2,6 +2,8 @@ package org.example.freshquequeria.utilities;
 
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
 import javafx.stage.Window;
 import org.example.freshquequeria.HelloApplication;
 
@@ -11,6 +13,13 @@ public final class Ventana { //final es usado para que no se creen subclases en 
     private Ventana(){};
 
     public static void abrir(Window window, String archivo, String titulo) throws IOException {
-        Parent root = FXMLLoader.load(HelloApplication.class.getResource("/view/"+archivo+".fxml"));
+        FXMLLoader loader = new FXMLLoader(HelloApplication.class.getResource("/view/"+archivo+".fxml"));
+        Parent root = loader.load();
+
+        Stage stage = new Stage();
+        stage.setTitle(titulo);
+        stage.setScene(new Scene(root));
+
+        stage.show();
     }
 }

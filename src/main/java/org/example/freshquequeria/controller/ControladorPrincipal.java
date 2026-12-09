@@ -3,14 +3,14 @@ package org.example.freshquequeria.controller;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
-import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.AnchorPane;
 import org.example.freshquequeria.utilities.Ventana;
 
 import java.io.IOException;
 
 public class ControladorPrincipal {
     @FXML
-    private BorderPane base;
+    private AnchorPane base;
 
     private void abrir(String archivo, String titulo){
         try{
@@ -22,15 +22,15 @@ public class ControladorPrincipal {
     }
 
     @FXML private void datosProducto(){
-        abrir("Datos_Producto", "Test1");
+        abrir("Datos_Producto", "Datos producto");
     }
 
     @FXML private void datosCliente(){
-        abrir("Datos_Cliente", "Test2");
+        abrir("Datos_Cliente", "Datos Cliente");
     }
 
     @FXML private void verClientes(){
-        abrir("Ver_Clientes", "Test3");
+        abrir("Ver_Clientes", "Tabla Clientes");
     }
 
     @FXML private void salir() {
