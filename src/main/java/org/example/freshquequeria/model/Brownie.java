@@ -1,38 +1,50 @@
 package org.example.freshquequeria.model;
 
-public class Brownie extends Producto{
-    private int Porcentaje_choco; //No estoy segura si deberia ser int o double, ahi veremos mejor en la implementacion xd
-    private String Tipo_brownie; //probar implementacion con combobox
+public class Brownie extends Producto {
+    private static final long PRECIO_BASE_UNIDAD = 9000L;
+    private static final long RECARGO_CACAO = 1000L;
 
-    public Brownie(boolean delivery, String fechaEntrega, String horaEntrega, int porcentaje_choco, String tipo_brownie) {
-        super(delivery, fechaEntrega, horaEntrega);
-        Porcentaje_choco = porcentaje_choco;
-        Tipo_brownie = tipo_brownie;
+    private int porcentajeCacao; //ComboBox: 50, 60, 70, 80.
+    private String texturaBrownie; //ComboBox: Chewie, Fudgy, Cakey.
+
+
+    public Brownie(int id, Cliente cliente, int unidades, boolean delivery, String ubicacion, String fecha, String hora, String estado,
+                   int porcentajeCacao, String texturaBrownie) {
+        super(id, cliente, unidades, delivery, ubicacion, fecha, hora, estado);
+        setPorcentajeCacao(porcentajeCacao);
+        setTexturaBrownie(texturaBrownie);
     }
 
-    public int getPorcentaje_choco() {
-        return Porcentaje_choco;
+    public int getPorcentajeCacao() {
+        return porcentajeCacao;
     }
 
-    public String getTipo_brownie() {
-        return Tipo_brownie;
+    public void setPorcentajeCacao(int porcentajeCacao) {
+        if (porcentajeCacao <= 0) {
+            throw new IllegalArgumentException("Seleccione un porcentaje de cacao del brownie");
+        }
+        this.porcentajeCacao = porcentajeCacao;
     }
 
-    @Override //en la implementacion x2 xd
-    public int getUnidades() {
-        return 0;
+    public String getTexturaBrownie() {
+        return texturaBrownie;
+    }
+
+    public void setTexturaBrownie(String texturaBrownie) {
+        if (texturaBrownie == null || texturaBrownie.isBlank()) {
+            throw new IllegalArgumentException("Seleccione una textura para el brownie.");
+        }
+        this.texturaBrownie = texturaBrownie;
+    }
+
+    @Override
+    public int limiteUnidades() {
+        return 4;
     }
 
     @Override
     public String getTipo() {
         return "Brownie";
-    }
-
-    //añadidos debido a que el programa solicitaba el overide del metodo para iniciar xs
-
-    @Override
-    public int limiteUnidades() {
-        return 4;
     }
 
     @Override
@@ -42,10 +54,7 @@ public class Brownie extends Producto{
 
     @Override
     public long getValor() {
-        return 5000;
+        long extraCacao = ((porcentajeCacao - 50) / 10L) * RECARGO_CACAO;
+        return (PRECIO_BASE_UNIDAD + extraCacao) * getUnidades();
     }
 }
-
-/*
-Brownie: porcentaje chocolate (mínimo 50% máximo 85%) y tipo (Chewie, Fudgy, Cakey).
- */
