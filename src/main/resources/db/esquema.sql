@@ -6,7 +6,7 @@ CREATE TABLE IF NOT EXISTS cliente (
 
 CREATE TABLE IF NOT EXISTS producto (
     --Producto.
-    codigo TEXT PRIMARY KEY,
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     cliente_rut TEXT NOT NULL,
     tipo_producto TEXT NOT NULL CHECK (tipo_producto IN ('Queque', 'Brownie', 'Cupcake')),
     unidades INTEGER NOT NULL CHECK (unidades > 0),
