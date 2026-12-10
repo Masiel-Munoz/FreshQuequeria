@@ -27,6 +27,23 @@ public class Brownie extends Producto{
     public String getTipo() {
         return "Brownie";
     }
+
+    //añadidos debido a que el programa solicitaba el overide del metodo para iniciar xs
+
+    @Override
+    public int limiteUnidades() {
+        return 4;
+    }
+
+    @Override
+    public String getPrefijoCod() {
+        return "BW";
+    }
+
+    @Override
+    public long getValor() {
+        return 5000;
+    }
 }
 
 /*
