@@ -2,15 +2,27 @@ package org.example.freshquequeria.controller;
 
 import javafx.application.Platform;
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
+import javafx.scene.control.*;
 import javafx.scene.layout.AnchorPane;
 import org.example.freshquequeria.utilities.Ventana;
 
 import java.io.IOException;
 
 public class ControladorPrincipal {
-    @FXML
-    private AnchorPane base;
+    @FXML private TextField txtF_BusquedaPorCodigo;
+    @FXML private TableView tbl_Datos;
+    @FXML private TableColumn col_Codigo;
+    @FXML private TableColumn col_Tipo;
+    @FXML private TableColumn col_Cliente;
+    @FXML private TableColumn col_Delivery;
+    @FXML private TableColumn col_FechaEntrega;
+    @FXML private TableColumn col_Valor;
+    @FXML private TableColumn col_Estado;
+    @FXML private Button btn_Editar;
+    @FXML private Button btn_Eliminar;
+    @FXML private Button btn_Recargar;
+    @FXML private ComboBox btn_VerTipo;
+    @FXML private AnchorPane base;
 
     private void abrir(String archivo, String titulo){
         try{
@@ -38,11 +50,3 @@ public class ControladorPrincipal {
     }
 }
 
-/*
-
-public class HelloController {
-
-
-
-}
- */
