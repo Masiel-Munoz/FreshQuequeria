@@ -6,7 +6,7 @@ import java.time.LocalTime;//Representa una hora.
 import java.time.format.DateTimeFormatter;//Definir y leer formatos de fecha y hora.
 import java.time.format.DateTimeParseException;//Excepción por si el texto no cumple el formato.
 
-public abstract class Producto {
+public abstract class Producto implements calcularCosto{
     private static final int DIAS_MINIMOS = 2;
     private static final int DIAS_MAXIMOS = 30;
     private static final LocalTime HORA_APERTURUA = LocalTime.of(9, 0);
