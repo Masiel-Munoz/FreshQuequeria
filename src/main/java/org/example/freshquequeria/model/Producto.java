@@ -6,22 +6,62 @@ import java.time.LocalTime;//Representa una hora.
 import java.time.format.DateTimeFormatter;//Definir y leer formatos de fecha y hora.
 import java.time.format.DateTimeParseException;//Excepción por si el texto no cumple el formato.
 
-public abstract class Producto {
+public abstract class Producto implements CalcularCosto{
     private static final int DIAS_MINIMOS = 2;
     private static final int DIAS_MAXIMOS = 30;
-    private static final LocalTime HORA_APERTURUA = LocalTime.of(9, 0);
+    private static final LocalTime HOLA_APERTURA = LocalTime.of(9, 0);
     private static final LocalTime HORA_CIERRE = LocalTime.of(19, 0);
     private static final DateTimeFormatter FORMATO_FECHA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
     private static final DateTimeFormatter FORMATO_HORA = DateTimeFormatter.ofPattern("HH:mm");
 
+    private int id;
+    private Cliente cliente;
+    private int unidades;
     private boolean delivery;
-    private String fechaEntregaRetiro;
-    private String horaEntrega;
+    private String ubicacion;
+    private String fecha;
+    private String hora;
+    private String estado;
 
-    protected Producto(boolean delivery, String fechaEntrega, String horaEntrega) {
+    protected Producto(int id, Cliente cliente, int unidades, boolean delivery, String ubicacion, String fecha, String hora, String estado) {
+        setId(id);
+        setCliente(cliente);
+        setUnidades(unidades);
         setDelivery(delivery);
-        setFechaEntregaRetiro(fechaEntrega);
-        setHoraEntrega(horaEntrega);
+        setUbicacion(ubicacion);
+        setFecha(fecha);
+        setHora(hora);
+        setEstado(estado);
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public Cliente getCliente()  {
+        return cliente;
+    }
+
+    public void setCliente(Cliente cliente) {
+        if (cliente == null) {
+            throw new IllegalArgumentException("Asocie un cliente al pedido");
+        }
+        this.cliente = cliente;
+    }
+
+    public int getUnidades() {
+        return unidades;
+    }
+
+    public void setUnidades(int unidades) {
+        if (unidades < 1 || unidades > limiteUnidades()) {
+            throw new IllegalArgumentException("Solo se pueden pedir entre 1 y " + limiteUnidades() + " unidades de " + getTipo());
+        }
+        this.unidades = unidades;
     }
 
     public boolean isDelivery() {
@@ -32,11 +72,31 @@ public abstract class Producto {
         this.delivery = delivery;
     }
 
-    public String getFechaEntregaRetiro() {
-        return fechaEntregaRetiro;
+    public String getUbicacion() {
+        return ubicacion;
     }
 
-    public void setFechaEntregaRetiro(String fechaEntregaRetiro) {//10/10/2026
+    public void setUbicacion(String ubicacion) {
+        if (this.delivery) {
+            if (ubicacion == null || ubicacion.isBlank()) {
+                throw new IllegalArgumentException("Ingrese una dirección para el delivery.");
+            }
+
+            if (ubicacion.trim().length() > 80) {
+                throw new IllegalArgumentException("La ubicación no puede superar los 80 caracteres.");
+            }
+
+            this.ubicacion = ubicacion.trim();
+        } else {
+            this.ubicacion =  null;
+        }
+    }
+
+    public String getFecha() {
+        return fecha;
+    }
+
+    public void setFecha(String fechaEntregaRetiro) {//10/10/2026
         if (fechaEntregaRetiro == null || fechaEntregaRetiro.isBlank()) {
             throw new IllegalArgumentException("La fecha de entrega no puede estar vacía.");
         }
@@ -51,43 +111,58 @@ public abstract class Producto {
             }
 
             if (fecha.isAfter(fechaMaxima)) {//Validación de fecha máxima de pedido.
-                throw new IllegalArgumentException("Solo se aceptan reservas con hasta " + DIAS_MINIMOS + " días de anticipación (hasta el " + fechaMaxima.format(FORMATO_FECHA) + ").");
+                throw new IllegalArgumentException("Solo se aceptan reservas con hasta " + DIAS_MAXIMOS + " días de anticipación (hasta el " + fechaMaxima.format(FORMATO_FECHA) + ").");
             }
 
             if (fecha.getDayOfWeek() == DayOfWeek.SUNDAY) {//Valida si la fecha ingresada cae un domingo.
                 throw new IllegalArgumentException("No se realizan entregas ni retiros los domingos.");
             }
-            this.fechaEntregaRetiro = fechaEntregaRetiro;//Si pasó todas las validaciones anteriores, guarda la fecha en el atributo.
+            this.fecha = fechaEntregaRetiro;//Si pasó todas las validaciones anteriores, guarda la fecha en el atributo.
 
         } catch (DateTimeParseException e) {//Captura el error si se ingresó una fecha inexistente.
             throw new IllegalArgumentException("Formato de fecha inválido. Use el formato dd/mm/aaaa (ej: 20/12/2026)");
         }
     }
 
-    public String getHoraEntrega() {
-        return horaEntrega;
+    public String getHora() {
+        return hora;
     }
 
-    public void setHoraEntrega(String horaEntrega) {
+    public void setHora(String horaEntrega) {
         if (horaEntrega == null || horaEntrega.isBlank()) {
             throw new IllegalArgumentException("La hora de entrega no puede estar vacía.");
         }
         try {
             LocalTime hora = LocalTime.parse(horaEntrega, FORMATO_HORA);//Convierte el texto recibido en un LocalTime usando el formato 24 horas hh:mm.
 
-            if (hora.isBefore(HORA_APERTURUA) || hora.isAfter(HORA_CIERRE)) {//Verifica si la hora está antes o después de los horarios establecidos.
-                throw new IllegalArgumentException("La hora de entrega o retiro debe estar entre las " + HORA_APERTURUA + " y las " + HORA_CIERRE + ".");
+            if (hora.isBefore(HOLA_APERTURA) || hora.isAfter(HORA_CIERRE)) {//Verifica si la hora está antes o después de los horarios establecidos.
+                throw new IllegalArgumentException("La hora de entrega o retiro debe estar entre las " + HOLA_APERTURA + " y las " + HORA_CIERRE + ".");
             }
-            this.horaEntrega = horaEntrega;//Si el horario es válido, se guarda en el atributo.
+            this.hora = horaEntrega;//Si el horario es válido, se guarda en el atributo.
 
         } catch (DateTimeParseException e) {//Captura el error si la hora es inválida.
             throw new IllegalArgumentException("Formato de hora inválido. Use el formato 24 horas hh:nn (ej: 14:30)");
         }
-
     }
 
-    //MÉT. ABSTRACTOS:
-    public abstract int getUnidades();//Obliga a las clases hijas a definir sus unidades.
+    public String getEstado() {
+        return estado;
+    }
+
+    public void setEstado(String estado) {
+        if (estado == null || estado.isBlank()) {
+            throw new IllegalArgumentException("El estado del pedido no puede estar vacío.");
+        }
+        this.estado = estado;
+    }
 
     public abstract String getTipo();//Obliga a las clases hijas a definir su nombre de tipo.
+
+    public abstract String getPrefijoCod();//Obliga a las clases hijas a definir su prefijo.
+
+    public String getCodigo() {//Une el prefijo de la clase hija con el guion y el id.
+        return getPrefijoCod() + "-" + id;
+    }
+
+    public abstract int limiteUnidades();//Obliga al las clases hijas a definir el limite de unidades que se pueden pedir por cliente.
 }
