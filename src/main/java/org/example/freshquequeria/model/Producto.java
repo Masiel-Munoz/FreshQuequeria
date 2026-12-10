@@ -6,25 +6,27 @@ import java.time.LocalTime;//Representa una hora.
 import java.time.format.DateTimeFormatter;//Definir y leer formatos de fecha y hora.
 import java.time.format.DateTimeParseException;//Excepción por si el texto no cumple el formato.
 
-public abstract class Producto implements calcularCosto{
+public abstract class Producto implements CalcularCosto{
     private static final int DIAS_MINIMOS = 2;
     private static final int DIAS_MAXIMOS = 30;
-    private static final LocalTime HORA_APERTURUA = LocalTime.of(9, 0);
+    private static final LocalTime HOLA_APERTURA = LocalTime.of(9, 0);
     private static final LocalTime HORA_CIERRE = LocalTime.of(19, 0);
     private static final DateTimeFormatter FORMATO_FECHA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
     private static final DateTimeFormatter FORMATO_HORA = DateTimeFormatter.ofPattern("HH:mm");
 
     private int id;
     private Cliente cliente;
+    private int unidades;
     private boolean delivery;
     private String ubicacion;
     private String fecha;
     private String hora;
     private String estado;
 
-    protected Producto(int id, Cliente cliente, boolean delivery, String ubicacion, String fecha, String hora, String estado) {
+    protected Producto(int id, Cliente cliente, int unidades, boolean delivery, String ubicacion, String fecha, String hora, String estado) {
         setId(id);
         setCliente(cliente);
+        setUnidades(unidades);
         setDelivery(delivery);
         setUbicacion(ubicacion);
         setFecha(fecha);
@@ -40,12 +42,26 @@ public abstract class Producto implements calcularCosto{
         this.id = id;
     }
 
-    public Cliente getCliente() {
+    public Cliente getCliente()  {
         return cliente;
     }
 
     public void setCliente(Cliente cliente) {
+        if (cliente == null) {
+            throw new IllegalArgumentException("Asocie un cliente al pedido");
+        }
         this.cliente = cliente;
+    }
+
+    public int getUnidades() {
+        return unidades;
+    }
+
+    public void setUnidades(int unidades) {
+        if (unidades < 1 || unidades > limiteUnidades()) {
+            throw new IllegalArgumentException("Solo se pueden pedir entre 1 y " + limiteUnidades() + " unidades de " + getTipo());
+        }
+        this.unidades = unidades;
     }
 
     public boolean isDelivery() {
@@ -63,7 +79,7 @@ public abstract class Producto implements calcularCosto{
     public void setUbicacion(String ubicacion) {
         if (this.delivery) {
             if (ubicacion == null || ubicacion.isBlank()) {
-                throw new IllegalArgumentException("Debe ingresar una dirección para el delivery.");
+                throw new IllegalArgumentException("Ingrese una dirección para el delivery.");
             }
 
             if (ubicacion.trim().length() > 80) {
@@ -95,7 +111,7 @@ public abstract class Producto implements calcularCosto{
             }
 
             if (fecha.isAfter(fechaMaxima)) {//Validación de fecha máxima de pedido.
-                throw new IllegalArgumentException("Solo se aceptan reservas con hasta " + DIAS_MINIMOS + " días de anticipación (hasta el " + fechaMaxima.format(FORMATO_FECHA) + ").");
+                throw new IllegalArgumentException("Solo se aceptan reservas con hasta " + DIAS_MAXIMOS + " días de anticipación (hasta el " + fechaMaxima.format(FORMATO_FECHA) + ").");
             }
 
             if (fecha.getDayOfWeek() == DayOfWeek.SUNDAY) {//Valida si la fecha ingresada cae un domingo.
@@ -119,8 +135,8 @@ public abstract class Producto implements calcularCosto{
         try {
             LocalTime hora = LocalTime.parse(horaEntrega, FORMATO_HORA);//Convierte el texto recibido en un LocalTime usando el formato 24 horas hh:mm.
 
-            if (hora.isBefore(HORA_APERTURUA) || hora.isAfter(HORA_CIERRE)) {//Verifica si la hora está antes o después de los horarios establecidos.
-                throw new IllegalArgumentException("La hora de entrega o retiro debe estar entre las " + HORA_APERTURUA + " y las " + HORA_CIERRE + ".");
+            if (hora.isBefore(HOLA_APERTURA) || hora.isAfter(HORA_CIERRE)) {//Verifica si la hora está antes o después de los horarios establecidos.
+                throw new IllegalArgumentException("La hora de entrega o retiro debe estar entre las " + HOLA_APERTURA + " y las " + HORA_CIERRE + ".");
             }
             this.hora = horaEntrega;//Si el horario es válido, se guarda en el atributo.
 
@@ -140,8 +156,6 @@ public abstract class Producto implements calcularCosto{
         this.estado = estado;
     }
 
-    public abstract int getUnidades();//Obliga a las clases hijas a definir sus unidades.
-
     public abstract String getTipo();//Obliga a las clases hijas a definir su nombre de tipo.
 
     public abstract String getPrefijoCod();//Obliga a las clases hijas a definir su prefijo.
@@ -149,4 +163,6 @@ public abstract class Producto implements calcularCosto{
     public String getCodigo() {//Une el prefijo de la clase hija con el guion y el id.
         return getPrefijoCod() + "-" + id;
     }
+
+    public abstract int limiteUnidades();//Obliga al las clases hijas a definir el limite de unidades que se pueden pedir por cliente.
 }
