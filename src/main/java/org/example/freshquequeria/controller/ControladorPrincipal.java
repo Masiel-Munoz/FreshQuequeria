@@ -27,6 +27,7 @@ public class ControladorPrincipal {
     @FXML private Button btn_Eliminar;
     @FXML private Button btn_Recargar;
     @FXML private ComboBox btn_VerTipo;
+    @FXML private Label txt_mensaje;
     @FXML private AnchorPane base;
     private int seleccion=0;
 
@@ -80,8 +81,27 @@ public class ControladorPrincipal {
         }
     }
 
+    @FXML private void eliminar(){
+        if(seleccion==0) {
+            txt_mensaje.setText("Seleccione una fila.");
+            return;
+        }
+        /*
+        try {
+        dao.eliminar(seleccionado);
+        } catch(Exception ex) {
+        return;
+        }
+        listar();
+        setText.setText("Registro eliminado.");
+         */
+    }
+
+    @FXML private void editar(){
+
+    }
+
 }
 /*
-
  */
 
