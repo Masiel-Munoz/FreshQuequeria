@@ -31,6 +31,21 @@ public class Cupcake extends Producto{
     public String getTipo() {
         return "Cupcake";
     }
+
+    @Override
+    public int limiteUnidades() {
+        return 10;
+    }
+
+    @Override
+    public String getPrefijoCod() {
+        return "CK";
+    }
+
+    @Override
+    public long getValor() {
+        return 1500;
+    }
 }
 
 /*

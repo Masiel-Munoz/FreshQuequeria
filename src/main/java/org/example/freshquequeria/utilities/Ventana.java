@@ -16,7 +16,7 @@ public final class Ventana { //final es usado para que no se creen subclases en 
         FXMLLoader loader = new FXMLLoader(HelloApplication.class.getResource("/view/"+archivo+".fxml"));
         Parent root = loader.load();
 
-        Stage stage = new Stage();
+        Stage stage = new Stage(); //procesos para cargar la vista
         stage.setTitle(titulo);
         stage.setScene(new Scene(root));
 
