@@ -6,24 +6,12 @@ public class Queque extends Producto {
     private static final long RECARGO_CHIPS = 1000L;
     private static final long RECARGO_NUECES = 1500L;
 
-    private String saborQueque, complementoQueque;
+    private String complementoQueque;
 
     public Queque(int id, Cliente cliente, int unidades, boolean delivery, String ubicacion, String fecha, String hora, String estado,
-                  String saborQueque, String complementoQueque) {
+                  String complementoQueque) {
         super(id, cliente, unidades, delivery, ubicacion, fecha, hora, estado);
-        setSaborQueque(saborQueque);
         setComplementoQueque(complementoQueque);
-    }
-
-    public String getSaborQueque() {
-        return saborQueque;
-    }
-
-    public void setSaborQueque(String saborQueque) {
-        if (saborQueque == null || saborQueque.isBlank()) {
-            throw new IllegalArgumentException("Escoja un sabor para el queque.");
-        }
-        this.saborQueque = saborQueque;
     }
 
     public String getComplementoQueque() {
@@ -32,14 +20,10 @@ public class Queque extends Producto {
 
     public void setComplementoQueque(String complementoQueque) {
         if (complementoQueque == null || complementoQueque.isBlank()) {
-            throw new IllegalArgumentException("Escoja un complemento para el queque.");
+            this.complementoQueque = "Ninguno";//Valor por defecto.
+        } else {
+            this.complementoQueque = complementoQueque;
         }
-        this.complementoQueque = complementoQueque;
-    }
-
-    @Override
-    public int limiteUnidades() {
-        return 4;
     }
 
     @Override
@@ -52,7 +36,6 @@ public class Queque extends Producto {
         return "QQ";
     }
 
-
     @Override
     public long getValor() {
         long recargo = switch (complementoQueque) {//Se le asigna el complemento seleccionado a la variable recargo.
@@ -62,5 +45,15 @@ public class Queque extends Producto {
             default -> 0L;//Si no es ninguna de las anteriores, devuelve 0 y cierra el switch.
         };
         return (PRECIO_BASE_UNIDAD + recargo) * getUnidades();//Se suma el precio base más el recargo elegido y se multiplica por getUnidades().
+    }
+
+    @Override
+    public int getUnidadesMinimas() {
+        return 1;
+    }
+
+    @Override
+    public int getUnidadesMaximas() {
+        return 4;
     }
 }

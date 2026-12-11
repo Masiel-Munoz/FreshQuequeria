@@ -1,30 +1,52 @@
 package org.example.freshquequeria.model;
 
-public class Cupcake extends Producto{
-    private boolean SaborBase, Decorado, Relleno; //sabor base es boolean debido a que son 2 opciones, si resulta mejor dejarlo como string, cambiarlo
+public class Cupcake extends Producto {
+    private static final long PRECIO_BASE_UNIDAD = 500L;
+    private static final long RECARGO_SABOR_CACAO = 200L;
+    private static final long RECARGO_RELLENO = 200L;
+    private static final long RECARGO_DECORADO_CREMA = 100L;
 
-    public Cupcake(boolean delivery, String fechaEntrega, String horaEntrega, boolean saborBase, boolean decorado, boolean relleno) {
-        super(delivery, fechaEntrega, horaEntrega);
-        SaborBase = saborBase;
-        Decorado = decorado;
-        Relleno = relleno;
+    private String saborCupcake, rellenoCupcake;
+    private boolean decoradoCremaCupcake;
+
+    public Cupcake(int id, Cliente cliente, int unidades, boolean delivery, String ubicacion, String fecha, String hora, String estado,
+                   String saborCupcake, String rellenoCupcake, boolean decoradoCremaCupcake) {
+        super(id, cliente, unidades, delivery, ubicacion, fecha, hora, estado);
+        setSaborCupcake(saborCupcake);
+        setRellenoCupcake(rellenoCupcake);
+        setDecoradoCremaCupcake(decoradoCremaCupcake);
     }
 
-    public boolean isSaborBase() {
-        return SaborBase;
+    public String getSaborCupcake() {
+        return saborCupcake;
     }
 
-    public boolean isDecorado() {
-        return Decorado;
+    public void setSaborCupcake(String saborCupcake) {
+        if (saborCupcake == null || saborCupcake.isBlank()) {
+            this.saborCupcake = "Vainilla";//Valor por defecto
+        } else {
+            this.saborCupcake = saborCupcake;
+        }
     }
 
-    public boolean isRelleno() {
-        return Relleno;
+    public String getRellenoCupcake() {
+        return rellenoCupcake;
     }
 
-    @Override
-    public int getUnidades() {
-        return 0;
+    public void setRellenoCupcake(String rellenoCupcake) {
+        if (rellenoCupcake == null || rellenoCupcake.isBlank()) {
+            this.rellenoCupcake = "Ninguno";//Valor por defecto.
+        } else {
+            this.rellenoCupcake = rellenoCupcake;
+        }
+    }
+
+    public boolean isDecoradoCremaCupcake() {
+        return decoradoCremaCupcake;
+    }
+
+    public void setDecoradoCremaCupcake(boolean decoradoCremaCupcake) {
+        this.decoradoCremaCupcake = decoradoCremaCupcake;
     }
 
     @Override
@@ -33,21 +55,36 @@ public class Cupcake extends Producto{
     }
 
     @Override
-    public int limiteUnidades() {
-        return 10;
-    }
-
-    @Override
     public String getPrefijoCod() {
         return "CK";
     }
 
     @Override
-    public long getValor() {
-        return 1500;
+    public int getUnidadesMinimas() {
+        return 6;
     }
-}
 
-/*
-Cupcake: sabor base (Vainilla/Chocolate), decorado (sí/no), y relleno (sí/no).
- */
+    @Override
+    public int getUnidadesMaximas() {
+        return 48;
+    }
+
+    @Override
+    public long getValor() {
+        long precioUnitario = PRECIO_BASE_UNIDAD;
+        if ("Cacao".equals(saborCupcake)) {
+            precioUnitario += RECARGO_SABOR_CACAO;
+        }
+
+        if (!"Ninguno".equals(rellenoCupcake)) {
+            precioUnitario += RECARGO_RELLENO;
+        }
+
+        if (decoradoCremaCupcake) {
+            precioUnitario += RECARGO_DECORADO_CREMA;
+        }
+        return precioUnitario * getUnidades();
+    }
+
+
+}

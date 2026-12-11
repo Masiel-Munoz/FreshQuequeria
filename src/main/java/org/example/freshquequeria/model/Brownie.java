@@ -21,9 +21,10 @@ public class Brownie extends Producto {
 
     public void setPorcentajeCacao(int porcentajeCacao) {
         if (porcentajeCacao <= 0) {
-            throw new IllegalArgumentException("Seleccione un porcentaje de cacao del brownie");
+            this.porcentajeCacao = 50;//Valor por defecto.
+        } else {
+            this.porcentajeCacao = porcentajeCacao;
         }
-        this.porcentajeCacao = porcentajeCacao;
     }
 
     public String getTexturaBrownie() {
@@ -32,14 +33,10 @@ public class Brownie extends Producto {
 
     public void setTexturaBrownie(String texturaBrownie) {
         if (texturaBrownie == null || texturaBrownie.isBlank()) {
-            throw new IllegalArgumentException("Seleccione una textura para el brownie.");
+            this.texturaBrownie = "Fudgy";//Valor por defecto.
+        } else {
+            this.texturaBrownie = texturaBrownie;
         }
-        this.texturaBrownie = texturaBrownie;
-    }
-
-    @Override
-    public int limiteUnidades() {
-        return 4;
     }
 
     @Override
@@ -50,6 +47,16 @@ public class Brownie extends Producto {
     @Override
     public String getPrefijoCod() {
         return "BW";
+    }
+
+    @Override
+    public int getUnidadesMinimas() {
+        return 1;
+    }
+
+    @Override
+    public int getUnidadesMaximas() {
+        return 4;
     }
 
     @Override

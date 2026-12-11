@@ -9,7 +9,7 @@ import java.time.format.DateTimeParseException;//Excepción por si el texto no c
 public abstract class Producto implements CalcularCosto{
     private static final int DIAS_MINIMOS = 2;
     private static final int DIAS_MAXIMOS = 30;
-    private static final LocalTime HOLA_APERTURA = LocalTime.of(9, 0);
+    private static final LocalTime HORA_APERTURA = LocalTime.of(9, 0);
     private static final LocalTime HORA_CIERRE = LocalTime.of(19, 0);
     private static final DateTimeFormatter FORMATO_FECHA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
     private static final DateTimeFormatter FORMATO_HORA = DateTimeFormatter.ofPattern("HH:mm");
@@ -58,8 +58,8 @@ public abstract class Producto implements CalcularCosto{
     }
 
     public void setUnidades(int unidades) {
-        if (unidades < 1 || unidades > limiteUnidades()) {
-            throw new IllegalArgumentException("Solo se pueden pedir entre 1 y " + limiteUnidades() + " unidades de " + getTipo());
+        if (unidades < getUnidadesMinimas() || unidades > getUnidadesMaximas()) {
+            throw new IllegalArgumentException("Solo se pueden pedir entre " + getUnidadesMinimas() + " y " + getUnidadesMaximas() + " unidades de " + getTipo() + " por cliente.");
         }
         this.unidades = unidades;
     }
@@ -70,6 +70,9 @@ public abstract class Producto implements CalcularCosto{
 
     public void setDelivery(boolean delivery) {
         this.delivery = delivery;
+        if (!delivery) {
+            this.ubicacion = null;
+        }
     }
 
     public String getUbicacion() {
@@ -135,13 +138,13 @@ public abstract class Producto implements CalcularCosto{
         try {
             LocalTime hora = LocalTime.parse(horaEntrega, FORMATO_HORA);//Convierte el texto recibido en un LocalTime usando el formato 24 horas hh:mm.
 
-            if (hora.isBefore(HOLA_APERTURA) || hora.isAfter(HORA_CIERRE)) {//Verifica si la hora está antes o después de los horarios establecidos.
-                throw new IllegalArgumentException("La hora de entrega o retiro debe estar entre las " + HOLA_APERTURA + " y las " + HORA_CIERRE + ".");
+            if (hora.isBefore(HORA_APERTURA) || hora.isAfter(HORA_CIERRE)) {//Verifica si la hora está antes o después de los horarios establecidos.
+                throw new IllegalArgumentException("La hora de entrega o retiro debe estar entre las " + HORA_APERTURA + " y las " + HORA_CIERRE + ".");
             }
             this.hora = horaEntrega;//Si el horario es válido, se guarda en el atributo.
 
         } catch (DateTimeParseException e) {//Captura el error si la hora es inválida.
-            throw new IllegalArgumentException("Formato de hora inválido. Use el formato 24 horas hh:nn (ej: 14:30)");
+            throw new IllegalArgumentException("Formato de hora inválido. Use el formato 24 horas hh:mm (ej: 14:30)");
         }
     }
 
@@ -151,18 +154,21 @@ public abstract class Producto implements CalcularCosto{
 
     public void setEstado(String estado) {
         if (estado == null || estado.isBlank()) {
-            throw new IllegalArgumentException("El estado del pedido no puede estar vacío.");
+            this.estado = "En preparación";
+        } else {
+            this.estado = estado;
         }
-        this.estado = estado;
     }
 
-    public abstract String getTipo();//Obliga a las clases hijas a definir su nombre de tipo.
+    public abstract String getTipo();//Obliga a las subclases a definir su nombre de tipo.
 
-    public abstract String getPrefijoCod();//Obliga a las clases hijas a definir su prefijo.
+    public abstract String getPrefijoCod();//Obliga a las subclases a definir su prefijo.
 
-    public String getCodigo() {//Une el prefijo de la clase hija con el guion y el id.
+    public String getCodigo() {//Une el prefijo de la subclase con el guion y el id.
         return getPrefijoCod() + "-" + id;
     }
 
-    public abstract int limiteUnidades();//Obliga al las clases hijas a definir el limite de unidades que se pueden pedir por cliente.
+    public abstract int getUnidadesMinimas();//Obliga a las subclases a definir el mínimo de unidades para pedir.
+
+    public abstract int getUnidadesMaximas();//Obliga a las subclases a definir el máximo de unidades para pedir.
 }

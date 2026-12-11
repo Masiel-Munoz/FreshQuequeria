@@ -1,25 +1,37 @@
 package org.example.freshquequeria.model;
 
 public class Cliente {
-    private String Rut,NombreCompleto;
+    private String rut, nombreCompleto;
     private int Telefono;
 
     public Cliente(String rut, String nombreCompleto, int telefono) {
-        Rut = rut;
-        NombreCompleto = nombreCompleto;
-        Telefono = telefono;
+        setRut(rut);
+        setNombreCompleto(nombreCompleto);
+        setTelefono(telefono);
     }
 
     public String getRut() {
-        return Rut;
+        return rut;
+    }
+
+    public void setRut(String rut) {
+        this.rut = rut;
     }
 
     public String getNombreCompleto() {
-        return NombreCompleto;
+        return nombreCompleto;
+    }
+
+    public void setNombreCompleto(String nombreCompleto) {
+        this.nombreCompleto = nombreCompleto;
     }
 
     public int getTelefono() {
         return Telefono;
+    }
+
+    public void setTelefono(int telefono) {
+        Telefono = telefono;
     }
 }
 
