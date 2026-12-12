@@ -23,5 +23,4 @@ public class ControladorCliente {
         abrir( owner ,"Ver_Clientes", "Ver Clientes");
     }
 
-
 }
