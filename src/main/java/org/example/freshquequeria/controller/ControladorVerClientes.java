@@ -17,7 +17,7 @@ public class ControladorVerClientes {
     @FXML
     private TextField txf_BusquedaRut;
     @FXML
-    private TableView tbl_Clientes;
+    private TableView<Cliente> tbl_Clientes;
     @FXML
     private TableColumn col_Rut;
     @FXML
@@ -36,12 +36,14 @@ public class ControladorVerClientes {
     private ComboBox cmb_VerTipo;
     @FXML
     private String Seleccion = null;
+    @FXML
+    private Label txt_Mensaje;
     private final Conexion db = new Conexion();
     private final ClienteJdbcDAO daOcliente = new ClienteJdbcDAO(db);
 
     @FXML
     private void editar(){
-        Cliente Seleccion = (Cliente) tbl_Clientes.getSelectionModel().getSelectedItem();
+        Cliente Seleccion = tbl_Clientes.getSelectionModel().getSelectedItem();
         if (Seleccion != null){
             try{
                 Window window = tbl_Clientes.getScene().getWindow();
@@ -50,6 +52,8 @@ public class ControladorVerClientes {
             }catch (IOException e){
                 e.printStackTrace();
             }
+        }else {
+            txt_Mensaje.setText("Seleccione una fila para editar");
         }
     }
 
@@ -66,25 +70,37 @@ public class ControladorVerClientes {
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
+        txt_Mensaje.setText("");
     }
+
+    @FXML private void eliminar(){
+        Cliente Selection =  tbl_Clientes.getSelectionModel().getSelectedItem();
+        if (Selection == null){
+            txt_Mensaje.setText("seleccione una fila");
+            return;
+        }
+        try {
+            daOcliente.eliminar(Selection.getRut());
+        } catch (SQLException e) {
+            txt_Mensaje.setText("error al eliminar: " + e);
+            e.printStackTrace();
+        }
+        listar();
+    }
+
 }
 
 /*
-
-    @FXML private void nuevo() { tabla.getSelectionModel().clearSelection(); cargar(null); }
-
     @FXML private void eliminar() {
         if(seleccionado==0) { Dialogos.informar("Seleccione una fila."); return; }
         if(!Dialogos.confirmar("¿Eliminar el registro seleccionado?")) return;
-        try { dao.eliminar(seleccionado); }
-        catch(Exception ex) { Dialogos.error(ex); return; }
+        try {
+        dao.eliminar(seleccionado);
+        } catch(Exception ex) {
+        Dialogos.error(ex);
+        return;
+        }
         nuevo(); listar(); estado.setText("Registro eliminado.");
     }
-
-    @FXML private void listar() {
-        try { tabla.setItems(FXCollections.observableArrayList(dao.listar())); nuevo(); }
-        catch(Exception ex) { Dialogos.error(ex); }
-    }
-}
 
  */

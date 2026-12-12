@@ -30,10 +30,11 @@ public class ControladorCliente {
     }
 
     public void CargarDatos(Cliente cliente){
-        seleccion = (cliente == null) ? null : cliente.getRut();
-
-        txf_Nombre.setText(cliente == null ? "" : String.valueOf(cliente.getNombreCompleto()));
-        txf_Telefono.setText(cliente == null ? "" : String.valueOf(cliente.getTelefono()));
+        seleccion = cliente.getRut();
+        txf_Rut.setText(cliente.getRut() != null ? cliente.getRut() : "");
+        txf_Rut.setDisable(true);
+        txf_Nombre.setText(cliente.getNombreCompleto() != null ? cliente.getNombreCompleto() : "");
+        txf_Telefono.setText(cliente.getTelefono() != null ? cliente.getTelefono() : "");
     }
 
     //CREAR CLIENTE
