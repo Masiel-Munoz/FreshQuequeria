@@ -60,4 +60,8 @@ public class PedidoRepository {
     public void eliminarPedido(int id) throws SQLException {//Elimina un pedido por su ID.
         productoDAO.eliminar(id);
     }
+
+    public boolean eliminarCliente(String rut) throws SQLException { //Elimina un cliente por su RUT.
+        return clienteDAO.eliminar(rut);
+    }
 }
