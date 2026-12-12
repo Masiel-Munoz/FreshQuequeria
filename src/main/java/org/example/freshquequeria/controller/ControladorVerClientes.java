@@ -6,7 +6,14 @@ import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.stage.Window;
+import org.example.freshquequeria.HelloApplication;
 import org.example.freshquequeria.model.Cliente;
+import org.example.freshquequeria.utilities.Ventana;
+
+import java.io.IOException;
+
+import static org.example.freshquequeria.utilities.Ventana.abrir;
 
 public class ControladorVerClientes {
     @FXML
@@ -30,13 +37,28 @@ public class ControladorVerClientes {
     @FXML
     private ComboBox cmb_VerTipo;
     @FXML
-    private String Seleccion;
+    private String Seleccion = null;
+
+    @FXML
+    private void editar(){
+        Cliente Seleccion = (Cliente) tbl_Clientes.getSelectionModel().getSelectedItem();
+        if (Seleccion != null){
+            try{
+                Window window = tbl_Clientes.getScene().getWindow();
+                ControladorCliente controlador = Ventana.abrir(window,"Datos_Cliente","Editar");
+                controlador.CargarDatos(Seleccion);
+            }catch (IOException e){
+                e.printStackTrace();
+            }
+        }
+    }
+}
 
 /*
     @FXML private void Mostrar(){
         tbl_Clientes.setItems(FXCollections.observableArrayList(//));
     }
- */
+
 
     @FXML private void Iniciar(){
         col_Rut.setCellValueFactory(new PropertyValueFactory<>("rut"));
@@ -51,14 +73,8 @@ public class ControladorVerClientes {
         });
         listar();
     }
-
-    @FXML public void Cargar(Cliente c){
-        Seleccion=c==null ? 0 : c.getRut();
-    }
-
 }
 
-/*
     private void cargar(Cliente x) {
         seleccionado=x==null ? 0 : x.getId();
         txtRut.setText(x==null ? "" : String.valueOf(x.getRut()));
@@ -66,6 +82,20 @@ public class ControladorVerClientes {
         txtMail.setText(x==null ? "" : String.valueOf(x.getMail()));
         estado.setText(x==null ? "Nuevo registro" : "Editando ID " + seleccionado);
     }
+
+
+    //Convertir id a string:
+private void cargar(Cliente x) {
+    // Assign null if x is null, otherwise get the String ID
+    seleccionado = (x == null) ? null : x.getId();
+
+    txtRut.setText(x == null ? "" : String.valueOf(x.getRut()));
+    txtNombre.setText(x == null ? "" : String.valueOf(x.getNombre()));
+    txtMail.setText(x == null ? "" : String.valueOf(x.getMail()));
+
+    // Concatenation (+ seleccionado) works the exact same way with Strings
+    estado.setText(x == null ? "Nuevo registro" : "Editando ID " + seleccionado);
+}
 
     @FXML private void nuevo() { tabla.getSelectionModel().clearSelection(); cargar(null); }
 

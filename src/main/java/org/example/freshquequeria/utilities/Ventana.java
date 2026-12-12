@@ -12,7 +12,8 @@ import java.io.IOException;
 public final class Ventana { //final es usado para que no se creen subclases en base a esta
     private Ventana(){};
 
-    public static void abrir(Window window, String archivo, String titulo) throws IOException {
+    public static <T> T abrir(Window window, String archivo, String titulo) throws IOException {        //se hace uso de java generics,
+                                                                                                        // haciendo que <T> sea capaz de sostener diferentes tipos de datos
         FXMLLoader loader = new FXMLLoader(HelloApplication.class.getResource("/view/"+archivo+".fxml"));
         Parent root = loader.load();
 
@@ -21,5 +22,6 @@ public final class Ventana { //final es usado para que no se creen subclases en 
         stage.setScene(new Scene(root));
 
         stage.show();
+        return loader.getController(); //retorna el controller para el envio de datos
     }
 }

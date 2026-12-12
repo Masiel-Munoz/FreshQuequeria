@@ -52,6 +52,8 @@ public class JbdcDAOproducto implements DAOproducto {
         return List.of();
     }
 
+
+
 }
 /* CODIGO DE RedSegura_SQLite, USADO DE REFERENCIA
     public void insertar(Inspeccion inspeccion) throws PersistenciaException{
