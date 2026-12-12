@@ -4,11 +4,11 @@ import org.example.freshquequeria.config.Conexion;
 import org.example.freshquequeria.model.Cliente;
 
 import java.sql.Connection;
-import java.util.*;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.List;
 
 public class DAOcliente {
     private final Conexion db;
@@ -17,45 +17,48 @@ public class DAOcliente {
         this.db = db;
     }
 
-    public List<Cliente> Mostrar(){
-        List<Cliente> Clientes = new ArrayList<>();
-        try(Connection c = db.abrir();
-            PreparedStatement p = ((java.sql.Connection) c).prepareStatement("SELECT * FROM cliente ORDER BY nombre_completo");
-            ResultSet r=p.executeQuery()) {
-            while (r.next()) Clientes.add(
-                    new Cliente(
-                            r.getString("rut"),
-                            r.getString("nombre_completo"),
-                            r.getString("telefono")
-                    ));
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
+    public List<Cliente> mostrar() throws SQLException {
+        List<Cliente> clientes = new ArrayList<>();
+        String sql = "SELECT rut, nombre_completo, telefono FROM cliente ORDER BY nombre_completo";
+
+        try (Connection c = db.abrir(); PreparedStatement p = c.prepareStatement(sql); ResultSet r = p.executeQuery()) {
+
+            while (r.next()) {
+                clientes.add(new Cliente(
+                        r.getString("rut"),
+                        r.getString("nombre_completo"),
+                        r.getString("telefono")));
+            }
         }
-        return Clientes;
+        return clientes;
     }
 
-    public void guardar(Cliente x) {
-        String sql=x.getRut() == null  ?
-                "INSERT INTO cliente (rut,nombre_completo,telefono) VALUES (?,?,?)"
-                :
-                "UPDATE cliente SET nombre_completo=?,telefono=? WHERE rut=?";
-        try(Connection c = db.abrir();
-            PreparedStatement p = ((java.sql.Connection) c).prepareStatement(sql)) {
-            p.setString(1,x.getRut().trim());
-            p.setString(2,x.getNombreCompleto());
-            p.setString(3,x.getTelefono());
+    public void guardar(Cliente x) throws SQLException {
+        String sql = """
+                INSERT INTO cliente (rut, nombre_completo, telefono)
+                VALUES (?, ?, ?)
+                ON CONFLICT(rut) DO UPDATE SET
+                nombre_completo = excluded.nombre_completo,
+                telefono = excluded.telefono
+                """;
 
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
+        try (Connection c = db.abrir(); PreparedStatement p = c.prepareStatement(sql)) {
+
+            p.setString(1, x.getRut());
+            p.setString(2, x.getNombreCompleto());
+            p.setString(3, x.getTelefono());
+            p.executeUpdate();
         }
     }
 
-    public void Eliminar(String rut) {
+    public boolean eliminar(String rut) throws SQLException {
+        String sql = "DELETE FROM cliente WHERE rut = ?";
+
         try (Connection c = db.abrir();
-        PreparedStatement p=c.prepareStatement("DELETE FROM cliente WHERE rut=?")) {
-            p.setString(1,rut);
-        } catch (SQLException e) {
-            throw new RuntimeException("Error de base de datos al eliminar",e);
+             PreparedStatement p = c.prepareStatement(sql)) {
+
+            p.setString(1, rut.trim().toUpperCase());//Se limpia ya que es un String externo, no un new Cliente.
+            return p.executeUpdate() > 0;
         }
     }
 }
