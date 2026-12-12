@@ -19,10 +19,27 @@ public class Conexion {//Declara la clase pública para que pueda ser usada desd
     }
 
     public Connection abrir() throws SQLException {//Mét. que abre la BD, lanza un error SQL si algo falla.
+
+        try {
+        Path rutaPadre = archivo.toAbsolutePath().getParent(); //toma el camino de la base de datos y remueve el archivo para conseguir el directorio padre
+         if (rutaPadre != null) { //verifica la existencia de una ruta padre
+            Files.createDirectories(rutaPadre); // Crea la carpeta 'data' (y padres) si no existen.
+            }
+        } catch (IOException e) { //en caso de un error en la creacion de la carpeta, lanza un error
+        throw new SQLException("No se pudo crear la carpeta para la base de datos.", e);
+        }
         Connection conexion = DriverManager.getConnection("jdbc:sqlite:" + archivo);//Conecta con el archivo .db, SQLite lo crea si no existe.
         try (Statement sentencia = conexion.createStatement()) {//Crea un ejecutor SQL temporal que al terminar el bloque try se cierra solo.
             sentencia.execute("PRAGMA foreign_keys = ON");//Activa la validación de claves foráneas (en SQLite viene apagadas por defecto).
             sentencia.execute("PRAGMA busy_timeout = 5000");//Configura una espera de hasta 5 seg si la BD está ocupada antes de lanzar un error.
+            sentencia.execute("""
+                    
+                            CREATE TABLE IF NOT EXISTS cliente (
+                        rut TEXT PRIMARY KEY,
+                        nombre_completo TEXT NOT NULL,
+                        telefono TEXT NOT NULL
+                        );
+                        """);
         } catch (SQLException error) {//Si falla alguna de las 2 configuraciones PRAGMA...
             conexion.close();//cierra la conexión para no dejar memoria ocupada...
             throw error;//y relanza el error hacia el mét. que llamó a abrir().

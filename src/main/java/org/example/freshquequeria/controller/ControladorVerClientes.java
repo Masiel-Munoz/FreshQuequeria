@@ -8,10 +8,13 @@ import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Window;
 import org.example.freshquequeria.HelloApplication;
+import org.example.freshquequeria.config.Conexion;
+import org.example.freshquequeria.dao.DAOcliente;
 import org.example.freshquequeria.model.Cliente;
 import org.example.freshquequeria.utilities.Ventana;
 
 import java.io.IOException;
+import java.sql.SQLException;
 
 import static org.example.freshquequeria.utilities.Ventana.abrir;
 
@@ -38,6 +41,8 @@ public class ControladorVerClientes {
     private ComboBox cmb_VerTipo;
     @FXML
     private String Seleccion = null;
+    private final Conexion db = new Conexion();
+    private final DAOcliente daOcliente = new DAOcliente(db);
 
     @FXML
     private void editar(){
@@ -52,61 +57,26 @@ public class ControladorVerClientes {
             }
         }
     }
+
+    @FXML private void initialize() {
+        col_Rut.setCellValueFactory(new PropertyValueFactory<>("rut"));
+        col_Nombre.setCellValueFactory(new PropertyValueFactory<>("nombreCompleto"));
+        col_Telefono.setCellValueFactory(new PropertyValueFactory<>("telefono"));
+        listar();
+    }
+
+    @FXML private void listar(){
+        try {
+            tbl_Clientes.setItems(FXCollections.observableArrayList(daOcliente.mostrar()));
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
 }
 
 /*
-    @FXML private void Mostrar(){
-        tbl_Clientes.setItems(FXCollections.observableArrayList(//));
-    }
-
-
-    @FXML private void Iniciar(){
-        col_Rut.setCellValueFactory(new PropertyValueFactory<>("rut"));
-        col_Nombre.setCellValueFactory(new PropertyValueFactory<>("nombre_completo"));
-        col_Telefono.setCellValueFactory(new PropertyValueFactory<>("telefono"));
-        col_idProducto.setCellValueFactory(new PropertyValueFactory<>("producto"));
-        tbl_Clientes.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<Cliente>() {
-            @Override
-            public void changed(ObservableValue<? extends Cliente> o, Object antes, Object ahora) {
-                Cargar(ahora);
-            }
-        });
-        listar();
-    }
-}
-
-    private void cargar(Cliente x) {
-        seleccionado=x==null ? 0 : x.getId();
-        txtRut.setText(x==null ? "" : String.valueOf(x.getRut()));
-        txtNombre.setText(x==null ? "" : String.valueOf(x.getNombre()));
-        txtMail.setText(x==null ? "" : String.valueOf(x.getMail()));
-        estado.setText(x==null ? "Nuevo registro" : "Editando ID " + seleccionado);
-    }
-
-
-    //Convertir id a string:
-private void cargar(Cliente x) {
-    // Assign null if x is null, otherwise get the String ID
-    seleccionado = (x == null) ? null : x.getId();
-
-    txtRut.setText(x == null ? "" : String.valueOf(x.getRut()));
-    txtNombre.setText(x == null ? "" : String.valueOf(x.getNombre()));
-    txtMail.setText(x == null ? "" : String.valueOf(x.getMail()));
-
-    // Concatenation (+ seleccionado) works the exact same way with Strings
-    estado.setText(x == null ? "Nuevo registro" : "Editando ID " + seleccionado);
-}
 
     @FXML private void nuevo() { tabla.getSelectionModel().clearSelection(); cargar(null); }
-
-    @FXML private void guardar() {
-        try {
-            Cliente x=new Cliente(seleccionado,Validacion.rut(txtRut.getText()), Validacion.texto(txtNombre.getText(),"nombre"), Validacion.mail(txtMail.getText()));
-            dao.guardar(x);
-        } catch(Exception ex) { Dialogos.error(ex); return; }
-        // Si el refresco falla, el INSERT ya está confirmado: no repetir Guardar.
-        nuevo(); listar(); estado.setText("Registro guardado. Pulse Listar si necesita refrescar.");
-    }
 
     @FXML private void eliminar() {
         if(seleccionado==0) { Dialogos.informar("Seleccione una fila."); return; }
@@ -122,13 +92,4 @@ private void cargar(Cliente x) {
     }
 }
 
-    @FXML private void initialize() {
-        colRut.setCellValueFactory(new PropertyValueFactory<>("rut"));
-        colNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
-        colMail.setCellValueFactory(new PropertyValueFactory<>("mail"));
-        tabla.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<Cliente>() {
-            @Override public void changed(ObservableValue<? extends Cliente> o, Cliente antes, Cliente ahora) { cargar(ahora); }
-        });
-        listar();
-    }
  */

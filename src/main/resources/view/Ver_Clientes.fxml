@@ -21,7 +21,7 @@
             <TableColumn fx:id="col_idProducto" prefWidth="74.39996337890625" text="Producto" />
         </columns>
       </TableView>
-      <Button fx:id="btn_Editar" layoutX="540.0" layoutY="112.0" mnemonicParsing="false" text="Editar" />
+      <Button fx:id="btn_Editar" onAction="#editar" layoutX="540.0" layoutY="112.0" mnemonicParsing="false" text="Editar" />
       <Button fx:id="btn_Eliminar" layoutX="535.0" layoutY="148.0" mnemonicParsing="false" text="Eliminar" />
       <Button fx:id="btn_Recargar" layoutX="531.0" layoutY="185.0" mnemonicParsing="false" text="Recargar" />
       <ComboBox fx:id="cmb_VerTipo" layoutX="521.0" layoutY="224.0" prefHeight="26.0" prefWidth="86.0" promptText="Ver tipo" />
