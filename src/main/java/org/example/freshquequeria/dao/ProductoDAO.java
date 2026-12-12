@@ -2,15 +2,15 @@ package org.example.freshquequeria.dao;
 
 import org.example.freshquequeria.model.Producto;
 
+import java.sql.SQLException;
 import java.util.List;
 
 public interface ProductoDAO {
+    List<Producto> obtenerTodos() throws SQLException;
 
-    List<Producto> obtenerTodos();
+    void insertar(Producto producto) throws SQLException;
 
-    void Insertar(Producto producto);
+    void actualizar(Producto producto) throws SQLException ;
 
-    void Actualizar(Producto producto);
-
-    void Eliminar(String rut);
+    void eliminar(int id) throws SQLException;
 }
