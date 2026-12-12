@@ -4,7 +4,7 @@ import org.example.freshquequeria.model.Producto;
 
 import java.util.List;
 
-public interface DAOproducto {
+public interface ProductoDAO {
 
     List<Producto> obtenerTodos();
 

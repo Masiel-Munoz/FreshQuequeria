@@ -10,10 +10,10 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class DAOcliente {
+public class ClienteJdbcDAO {
     private final Conexion db;
 
-    public DAOcliente(Conexion db) {
+    public ClienteJdbcDAO(Conexion db) {
         this.db = db;
     }
 
