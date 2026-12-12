@@ -1,22 +1,17 @@
 package org.example.freshquequeria.controller;
 
-import javafx.beans.value.ChangeListener;
-import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Window;
-import org.example.freshquequeria.HelloApplication;
 import org.example.freshquequeria.config.Conexion;
-import org.example.freshquequeria.dao.DAOcliente;
+import org.example.freshquequeria.dao.ClienteJdbcDAO;
 import org.example.freshquequeria.model.Cliente;
 import org.example.freshquequeria.utilities.Ventana;
 
 import java.io.IOException;
 import java.sql.SQLException;
-
-import static org.example.freshquequeria.utilities.Ventana.abrir;
 
 public class ControladorVerClientes {
     @FXML
@@ -42,7 +37,7 @@ public class ControladorVerClientes {
     @FXML
     private String Seleccion = null;
     private final Conexion db = new Conexion();
-    private final DAOcliente daOcliente = new DAOcliente(db);
+    private final ClienteJdbcDAO daOcliente = new ClienteJdbcDAO(db);
 
     @FXML
     private void editar(){

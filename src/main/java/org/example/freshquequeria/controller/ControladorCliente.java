@@ -6,7 +6,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.stage.Window;
 import org.example.freshquequeria.config.Conexion;
-import org.example.freshquequeria.dao.DAOcliente;
+import org.example.freshquequeria.dao.ClienteJdbcDAO;
 import org.example.freshquequeria.model.Cliente;
 
 import java.io.IOException;
@@ -22,7 +22,7 @@ public class ControladorCliente {
     @FXML private Label txt_mensaje;
     private String seleccion = null;
     private final Conexion db = new Conexion();
-    private final DAOcliente daOcliente = new DAOcliente(db);
+    private final ClienteJdbcDAO daOcliente = new ClienteJdbcDAO(db);
 
     @FXML private void verClientes() throws IOException {
         Window owner = btn_VerClientes.getScene().getWindow();
