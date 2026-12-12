@@ -9,7 +9,8 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="386.0" prefWidth="623.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="386.0" prefWidth="623.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="org.example.freshquequeria.controller.ControladorVerClientes">
    <children>
       <TextField fx:id="txf_BusquedaRut" layoutX="14.0" layoutY="40.0" prefHeight="26.0" prefWidth="496.0" promptText="Buscar por rut" />
       <TableView fx:id="tbl_Clientes" layoutX="14.0" layoutY="79.0" prefHeight="266.0" prefWidth="496.0">
