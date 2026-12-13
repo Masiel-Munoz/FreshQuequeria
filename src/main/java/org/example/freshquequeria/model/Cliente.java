@@ -60,7 +60,17 @@ public class Cliente {
         if (nombreLimpio.contains("  ")) {//Comprueba que no haya más de un espacio entre palabras.
             throw new IllegalArgumentException("El nombre no puede tener más de un espacio entre palabras.");
         }
-        this.nombreCompleto = nombreLimpio;
+
+        String[] palabras = nombreLimpio.split(" ");
+        StringBuilder nombreFormateado = new StringBuilder();
+
+        for (String palabra : palabras) {
+            String primeraLetra = palabra.substring(0, 1).toUpperCase();
+            String restoPalabra = palabra.substring(1).toLowerCase();
+            nombreFormateado.append(primeraLetra).append(restoPalabra).append(" ");
+        }
+
+        this.nombreCompleto = nombreFormateado.toString().trim();
     }
 
     public String getTelefono() {

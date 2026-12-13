@@ -12,44 +12,44 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane fx:id="base" maxHeight="400" maxWidth="640" minHeight="400" minWidth="640" prefHeight="402.0" prefWidth="638.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="org.example.freshquequeria.controller.ControladorPrincipal">
+<AnchorPane fx:id="base" maxHeight="577.0" maxWidth="1118.0" minHeight="400" minWidth="640" prefHeight="402.0" prefWidth="746.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.freshquequeria.controller.ControladorPrincipal">
    <children>
-      <MenuBar fx:id="MenuBar" layoutY="-1.0" prefHeight="30.0" prefWidth="640.0">
+      <MenuBar fx:id="MenuBar" layoutY="-1.0" prefHeight="30.0" prefWidth="746.0">
         <menus>
-            <Menu mnemonicParsing="false" text="Nueva Orden">
-                <MenuItem onAction="#datosProducto" text="Datos de Producto" />
+            <Menu mnemonicParsing="false" text="Nueva orden">
+                <MenuItem onAction="#datosProducto" text="Crear orden" />
             </Menu>
-            <Menu mnemonicParsing="false" text="Nuevo Cliente">
-                <MenuItem onAction="#datosCliente" text="Datos de Cliente" />
+            <Menu mnemonicParsing="false" text="Nuevo cliente">
+                <MenuItem onAction="#datosCliente" text="Crear cliente" />
             </Menu>
-            <Menu mnemonicParsing="false" text="Ver Clientes">
-                <MenuItem onAction="#verClientes" text="Tabla de Clientes" />
+            <Menu mnemonicParsing="false" text="Ver clientes">
+                <MenuItem onAction="#verClientes" text="Ver tabla de clientes" />
             </Menu>
             <Menu text="Salir">
-                <MenuItem onAction="#salir" text="Salir" />
+                <MenuItem onAction="#salir" text="Cerrar programa" />
             </Menu>
         </menus>
       </MenuBar>
-      <TextField fx:id="txtF_BusquedaPorCodigo" layoutX="30.0" layoutY="68.0" prefHeight="26.0" prefWidth="496.0" promptText="Buscar por codigo" />
-      <TableView fx:id="tbl_Datos" layoutX="30.0" layoutY="106.0" prefHeight="266.0" prefWidth="496.0">
+      <TextField fx:id="txtF_BusquedaPorCodigo" layoutX="30.0" layoutY="80.0" prefHeight="26.0" prefWidth="568.0" promptText="Buscar por código" />
+      <TableView fx:id="tbl_Datos" layoutX="30.0" layoutY="106.0" prefHeight="266.0" prefWidth="568.0">
         <columns>
           <TableColumn fx:id="col_Codigo" prefWidth="59.999969482421875" text="Codigo" />
-          <TableColumn fx:id="col_Tipo" prefWidth="62.39997100830078" text="tipo" />
+          <TableColumn fx:id="col_Tipo" prefWidth="62.39997100830078" text="Tipo" />
             <TableColumn fx:id="col_Cliente" prefWidth="81.60003662109375" text="Cliente" />
             <TableColumn fx:id="col_Delivery" prefWidth="68.800048828125" text="Delivery" />
-            <TableColumn fx:id="col_FechaEntrega" prefWidth="89.60003662109375" text="Fecha entrega" />
-            <TableColumn fx:id="col_Valor" prefWidth="58.39996337890625" text="valor" />
-            <TableColumn fx:id="col_Estado" prefWidth="71.99996948242188" text="Estado" />
+            <TableColumn fx:id="col_FechaEntrega" prefWidth="89.60003662109375" text="Fecha" />
+            <TableColumn fx:id="col_Valor" prefWidth="58.39996337890625" text="Hora" />
+            <TableColumn fx:id="col_Estado" prefWidth="71.99996948242188" text="Valor" />
+            <TableColumn fx:id="col_Estado1" prefWidth="71.99996948242188" text="Estado" />
         </columns>
       </TableView>
-      <Button fx:id="btn_Editar" layoutX="555.0" layoutY="114.0" mnemonicParsing="false" onAction="#editar" text="Editar" />
-      <Button fx:id="btn_Eliminar" layoutX="550.0" layoutY="150.0" mnemonicParsing="false" onAction="#eliminar" text="Eliminar" />
-      <Button fx:id="btn_Recargar" layoutX="546.0" layoutY="187.0" mnemonicParsing="false" text="Recargar" />
-      <ComboBox fx:id="btn_VerTipo" layoutX="536.0" layoutY="226.0" prefHeight="26.0" prefWidth="86.0" promptText="Ver tipo" />
-      <Label layoutX="30.0" layoutY="40.0" text="Tabla de productos">
+      <Button fx:id="btn_Editar" layoutX="627.0" layoutY="134.0" mnemonicParsing="false" onAction="#editar" prefHeight="25.0" prefWidth="89.0" text="Editar" />
+      <Button fx:id="btn_Eliminar" layoutX="627.0" layoutY="172.0" mnemonicParsing="false" onAction="#eliminar" prefHeight="25.0" prefWidth="89.0" text="Eliminar" />
+      <Button fx:id="btn_Recargar" layoutX="627.0" layoutY="206.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="89.0" text="Recargar" />
+      <ComboBox fx:id="btn_VerTipo" layoutX="627.0" layoutY="243.0" prefHeight="26.0" prefWidth="89.0" promptText="Ver tipo" />
+      <Label layoutX="30.0" layoutY="41.0" text="TABLA DE PRODUCTOS">
          <font>
-            <Font name="System Bold" size="12.0" />
+            <Font name="Arial Black" size="20.0" />
          </font>
       </Label>
       <Label fx:id="txt_mensaje" layoutX="147.0" layoutY="40.0" />

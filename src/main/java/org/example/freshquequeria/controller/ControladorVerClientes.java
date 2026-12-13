@@ -1,6 +1,9 @@
 package org.example.freshquequeria.controller;
 
 import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
+import javafx.collections.transformation.SortedList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -19,11 +22,11 @@ public class ControladorVerClientes {
     @FXML
     private TableView<Cliente> tbl_Clientes;
     @FXML
-    private TableColumn col_Rut;
+    private TableColumn<Cliente, String> col_Rut;
     @FXML
-    private TableColumn col_Nombre;
+    private TableColumn<Cliente, String> col_Nombre;
     @FXML
-    private TableColumn col_Telefono;
+    private TableColumn<Cliente, String> col_Telefono;
     @FXML
     private TableColumn col_idProducto;
     @FXML
@@ -34,58 +37,76 @@ public class ControladorVerClientes {
     private Button btn_Recargar;
     @FXML
     private ComboBox cmb_VerTipo;
-    @FXML
-    private String Seleccion = null;
-    @FXML
-    private Label txt_Mensaje;
+
     private final Conexion db = new Conexion();
     private final ClienteJdbcDAO daOcliente = new ClienteJdbcDAO(db);
+    private final ObservableList<Cliente> listaClientes = FXCollections.observableArrayList();
 
     @FXML
-    private void editar(){
-        Cliente Seleccion = tbl_Clientes.getSelectionModel().getSelectedItem();
-        if (Seleccion != null){
-            try{
+    private void editar() {
+        Cliente clienteSeleccionado = tbl_Clientes.getSelectionModel().getSelectedItem();
+        if (clienteSeleccionado != null) {
+            try {
                 Window window = tbl_Clientes.getScene().getWindow();
-                ControladorCliente controlador = Ventana.abrir(window,"Datos_Cliente","Editar");
-                controlador.CargarDatos(Seleccion);
-            }catch (IOException e){
+                ControladorCliente controlador = Ventana.abrir(window, "Datos_Cliente", "Editar");
+                controlador.CargarDatos(clienteSeleccionado);
+            } catch (IOException e) {
                 e.printStackTrace();
             }
-        }else {
-            txt_Mensaje.setText("Seleccione una fila para editar");
         }
     }
 
-    @FXML private void initialize() {
+    @FXML
+    private void initialize() {
         col_Rut.setCellValueFactory(new PropertyValueFactory<>("rut"));
         col_Nombre.setCellValueFactory(new PropertyValueFactory<>("nombreCompleto"));
         col_Telefono.setCellValueFactory(new PropertyValueFactory<>("telefono"));
+
+        FilteredList<Cliente> listaFiltrada = new FilteredList<>(listaClientes, c -> true);
+
+        txf_BusquedaRut.textProperty().addListener((observable, oldValue, newValue) -> {
+            listaFiltrada.setPredicate(cliente -> {
+                if (newValue == null || newValue.isBlank()) {
+                    return true;
+                }
+                String filtro = newValue.trim().toUpperCase();
+                return cliente.getRut().toUpperCase().contains(filtro);
+            });
+        });
+
+        SortedList<Cliente> listaOrdenada = new SortedList<>(listaFiltrada);
+        listaOrdenada.comparatorProperty().bind(tbl_Clientes.comparatorProperty());
+        tbl_Clientes.setItems(listaOrdenada);
+
         listar();
     }
 
-    @FXML private void listar(){
+    @FXML
+    private void listar() {
         try {
-            tbl_Clientes.setItems(FXCollections.observableArrayList(daOcliente.mostrar()));
+            listaClientes.setAll(daOcliente.mostrar());
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
-        txt_Mensaje.setText("");
     }
-
-    @FXML private void eliminar(){
-        Cliente Selection =  tbl_Clientes.getSelectionModel().getSelectedItem();
-        if (Selection == null){
-            txt_Mensaje.setText("seleccione una fila");
-            return;
-        }
-        try {
-            daOcliente.eliminar(Selection.getRut());
-        } catch (SQLException e) {
-            txt_Mensaje.setText("error al eliminar: " + e);
-            e.printStackTrace();
-        }
-        listar();
-    }
-
 }
+
+/*
+
+    @FXML private void nuevo() { tabla.getSelectionModel().clearSelection(); cargar(null); }
+
+    @FXML private void eliminar() {
+        if(seleccionado==0) { Dialogos.informar("Seleccione una fila."); return; }
+        if(!Dialogos.confirmar("¿Eliminar el registro seleccionado?")) return;
+        try { dao.eliminar(seleccionado); }
+        catch(Exception ex) { Dialogos.error(ex); return; }
+        nuevo(); listar(); estado.setText("Registro eliminado.");
+    }
+
+    @FXML private void listar() {
+        try { tabla.setItems(FXCollections.observableArrayList(dao.listar())); nuevo(); }
+        catch(Exception ex) { Dialogos.error(ex); }
+    }
+}
+
+ */
