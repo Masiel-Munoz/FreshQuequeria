@@ -9,14 +9,11 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Window;
 import org.example.freshquequeria.config.Conexion;
-import org.example.freshquequeria.dao.ProductoDAO;
 import org.example.freshquequeria.dao.ProductoJdbcDAO;
 import org.example.freshquequeria.model.*;
 
-import java.awt.*;
 import java.io.IOException;
 import java.sql.SQLException;
-import java.util.ArrayList;
 
 import static org.example.freshquequeria.utilities.Ventana.abrir;
 
