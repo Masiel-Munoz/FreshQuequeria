@@ -2,15 +2,21 @@ package org.example.freshquequeria.controller;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Window;
 import org.example.freshquequeria.config.Conexion;
+import org.example.freshquequeria.dao.ProductoDAO;
 import org.example.freshquequeria.dao.ProductoJdbcDAO;
 import org.example.freshquequeria.model.*;
 
+import java.awt.*;
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.ArrayList;
 
 import static org.example.freshquequeria.utilities.Ventana.abrir;
 
@@ -60,6 +66,7 @@ public class ControladorProducto {
     private String seleccion = null;
     private final Conexion db = new Conexion();
     private final ProductoJdbcDAO daOcliente = new ProductoJdbcDAO(db);
+    private final ProductoJdbcDAO daOproducto = new ProductoJdbcDAO(db);
 
     @FXML
     private void crearCliente() throws IOException {
@@ -214,38 +221,26 @@ public class ControladorProducto {
         return null;
     }
 
-
-    /*
-
-        private Equipo crearEquipo() {
-        if (tipo.getValue() == null) throw new IllegalArgumentException("Seleccione el tipo de equipo.");
-        if (codigo.getText().isBlank()) throw new IllegalArgumentException("El código es obligatorio.");
-        if (marca.getText().isBlank()) throw new IllegalArgumentException("La marca es obligatoria.");
-        int valorAnio = leerEntero(anio, "El año");
-
-
-        if (tipo.getValue().equals("Sonido")) {
-            double valorPotencia;
-            try {
-            valorPotencia = Double.parseDouble(potencia.getText().trim().replace(',', '.'));
-            }
-            catch (NumberFormatException e) {
-             throw new IllegalArgumentException("La potencia debe ser numérica.");
-             }
-            return new EquipoSonido(
-            codigo.getText(),
-            marca.getText(),
-            valorAnio,
-            valorPotencia,
-            microfono.isSelected());
+    @FXML private void Guardar() {
+        if (crearProducto() == null) {
+            txt_mensaje.setStyle("-fx-text-fill: #d32f2f;");
+            txt_mensaje.setText("Error al guardar: Complete los datos.");
+            return;
         }
-        return new EquipoIluminacion(
-        codigo.getText(),
-        marca.getText(),
-        valorAnio,
-        leerEntero(focos, "La cantidad de focos"), controladorIncluido.isSelected());
+        try {
+            Producto producto = crearProducto();
+            daOproducto.insertar(producto);
+            txt_mensaje.setStyle("-fx-text-fill: #2e7d32;");
+            txt_mensaje.setText("Producto guardado.");
+        } catch (Exception e) {
+            txt_mensaje.setStyle("-fx-text-fill: #d32f2f;");
+            txt_mensaje.setText("Error al guardar: " + e.getMessage());
+            e.printStackTrace();
+        }
     }
 
+
+    /*
     @FXML private void agregar() {
     try {
         Equipo equipo = crearEquipo();

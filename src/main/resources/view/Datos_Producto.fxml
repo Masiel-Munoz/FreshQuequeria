@@ -60,7 +60,7 @@
             <Font name="System Bold" size="15.0" />
          </font>
       </Label>
-      <Button fx:id="btn_guardar" layoutX="14.0" layoutY="356.0" mnemonicParsing="false" text="Guardar" />
+      <Button fx:id="btn_guardar" onAction="#Guardar" layoutX="14.0" layoutY="356.0" mnemonicParsing="false" text="Guardar" />
       <Label fx:id="txt_mensaje" layoutX="77.0" layoutY="360.0" />
       <HBox fx:id="Vbx_DatosBrownie" layoutX="15.0" layoutY="252.0" prefHeight="91.0" prefWidth="442.0">
          <children>
