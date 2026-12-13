@@ -34,32 +34,29 @@ public class ControladorCliente {
 
         txf_Nombre.setText(cliente == null ? "" : String.valueOf(cliente.getNombreCompleto()));
         txf_Telefono.setText(cliente == null ? "" : String.valueOf(cliente.getTelefono()));
-        txt_mensaje.setText("");//Limpia el mensaje previo al cargar.
     }
 
+    //CREAR CLIENTE
     @FXML private void Guardar(){
         String rut = txf_Rut.getText();
-        String nombre_completo = txf_Nombre.getText();
+        String nombre_completo =  txf_Nombre.getText();
         String telefono = txf_Telefono.getText();
 
-        if(rut.isBlank() && nombre_completo.isBlank() && telefono.isBlank()){//Si todos los campos están vacíos muestra un mensaje.
-            txt_mensaje.setText("Error al guardar: Complete los datos");
+        if(rut.isEmpty() || nombre_completo.isEmpty() || telefono.isEmpty()){
+            txt_mensaje.setText("Complete los datos");
             return;
         }
-
         try {
-            Cliente cliente = new Cliente(rut, nombre_completo, telefono);//Si al menos un campo tiene texto, muestra un mensaje más específico.
+            Cliente cliente = new Cliente(rut, nombre_completo, telefono);
             daOcliente.guardar(cliente);
-            txt_mensaje.setStyle("-fx-text-fill: #2e7d32;");//Texto verde.
             txt_mensaje.setText("Cliente guardado");
-
         } catch (Exception e) {
-
-            txt_mensaje.setStyle("-fx-text-fill: #d32f2f");//Texto rojo.
-            txt_mensaje.setText("Error al guardar: " + e.getMessage());
+            txt_mensaje.setText("Error al guardar: "+ e.getMessage());
             e.printStackTrace();
         }
     }
+
+
 }
 
 /*
