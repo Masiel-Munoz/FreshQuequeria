@@ -89,18 +89,3 @@ public class ControladorVerClientes {
     }
 
 }
-
-/*
-    @FXML private void eliminar() {
-        if(seleccionado==0) { Dialogos.informar("Seleccione una fila."); return; }
-        if(!Dialogos.confirmar("¿Eliminar el registro seleccionado?")) return;
-        try {
-        dao.eliminar(seleccionado);
-        } catch(Exception ex) {
-        Dialogos.error(ex);
-        return;
-        }
-        nuevo(); listar(); estado.setText("Registro eliminado.");
-    }
-
- */

@@ -103,5 +103,81 @@ public class ControladorPrincipal {
 
 }
 /*
+public class ControladorVerClientes {
+    @FXML
+    private TextField txf_BusquedaRut;
+    @FXML
+    private TableView<Cliente> tbl_Clientes;
+    @FXML
+    private TableColumn col_Rut;
+    @FXML
+    private TableColumn col_Nombre;
+    @FXML
+    private TableColumn col_Telefono;
+    @FXML
+    private TableColumn col_idProducto;
+    @FXML
+    private Button btn_Editar;
+    @FXML
+    private Button btn_Eliminar;
+    @FXML
+    private Button btn_Recargar;
+    @FXML
+    private ComboBox cmb_VerTipo;
+    @FXML
+    private String Seleccion = null;
+    @FXML
+    private Label txt_Mensaje;
+    private final Conexion db = new Conexion();
+    private final ClienteJdbcDAO daOcliente = new ClienteJdbcDAO(db);
+
+    @FXML
+    private void editar(){
+        Cliente Seleccion = tbl_Clientes.getSelectionModel().getSelectedItem();
+        if (Seleccion != null){
+            try{
+                Window window = tbl_Clientes.getScene().getWindow();
+                ControladorCliente controlador = Ventana.abrir(window,"Datos_Cliente","Editar");
+                controlador.CargarDatos(Seleccion);
+            }catch (IOException e){
+                e.printStackTrace();
+            }
+        }else {
+            txt_Mensaje.setText("Seleccione una fila para editar");
+        }
+    }
+
+    @FXML private void initialize() {
+        col_Rut.setCellValueFactory(new PropertyValueFactory<>("rut"));
+        col_Nombre.setCellValueFactory(new PropertyValueFactory<>("nombreCompleto"));
+        col_Telefono.setCellValueFactory(new PropertyValueFactory<>("telefono"));
+        listar();
+    }
+
+    @FXML private void listar(){
+        try {
+            tbl_Clientes.setItems(FXCollections.observableArrayList(daOcliente.mostrar()));
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        txt_Mensaje.setText("");
+    }
+
+    @FXML private void eliminar(){
+        Cliente Selection =  tbl_Clientes.getSelectionModel().getSelectedItem();
+        if (Selection == null){
+            txt_Mensaje.setText("seleccione una fila");
+            return;
+        }
+        try {
+            daOcliente.eliminar(Selection.getRut());
+        } catch (SQLException e) {
+            txt_Mensaje.setText("error al eliminar: " + e);
+            e.printStackTrace();
+        }
+        listar();
+    }
+
+}
  */
 

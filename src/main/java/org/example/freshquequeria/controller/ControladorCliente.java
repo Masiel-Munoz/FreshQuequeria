@@ -59,38 +59,3 @@ public class ControladorCliente {
 
 
 }
-
-/*
-
-@FXML
-private void guardar() {
-    String rut = txf_Rut.getText().trim();
-    String nombre = txf_Nombre.getText().trim();
-    String telefono = txf_Telefono.getText().trim();
-
-    if (rut.isEmpty() || nombre.isEmpty()) {
-        txt_mensaje.setText("El RUT y el nombre son obligatorios.");
-        return;
-    }
-
-    try {
-        Cliente cliente = new Cliente(rut, nombre, telefono);
-        DAOcliente.guardar(cliente); // Ensure guardar() is static, or use an instance
-        txt_mensaje.setText("Cliente guardado con éxito.");
-    } catch (Exception e) {
-        txt_mensaje.setText("Error al guardar el cliente: " + e.getMessage());
-        e.printStackTrace();
-    }
-}
-
-@FXML private void guardar() {
-        try {
-            Cliente x=new Cliente(seleccionado,Validacion.rut(txtRut.getText()), Validacion.texto(txtNombre.getText(),"nombre"), Validacion.mail(txtMail.getText()));
-            dao.guardar(x);
-        } catch(Exception ex) { Dialogos.error(ex); return; }
-        // Si el refresco falla, el INSERT ya está confirmado: no repetir Guardar.
-        nuevo();
-        listar();
-        estado.setText("Registro guardado. Pulse Listar si necesita refrescar.");
-    }
- */
