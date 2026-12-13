@@ -24,9 +24,9 @@
       <Button fx:id="btn_Eliminar" layoutX="620.0" layoutY="115.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="86.0" text="Eliminar" />
       <Button fx:id="btn_Recargar" layoutX="618.0" layoutY="153.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="86.0" text="Recargar" />
       <ComboBox fx:id="cmb_VerTipo" layoutX="618.0" layoutY="189.0" prefHeight="26.0" prefWidth="86.0" promptText="Ver tipo" />
-      <Label layoutX="14.0" layoutY="7.0" text="TABLA DE CLIENTES">
+      <Label layoutX="14.0" layoutY="6.0" text="TABLA DE CLIENTES">
          <font>
-            <Font name="System Bold" size="20.0" />
+            <Font name="Arial Black" size="20.0" />
          </font>
       </Label>
       <Label fx:id="lbl_Mensaje" layoutX="14.0" layoutY="352.0" />
