@@ -91,6 +91,39 @@ public class ControladorVerClientes {
             throw new RuntimeException(e);
         }
     }
+
+    @FXML
+    private void eliminar() {
+        Cliente clienteSeleccionado = tbl_Clientes.getSelectionModel().getSelectedItem();
+        if (clienteSeleccionado == null) {
+            txt_Mensaje.setStyle("-fx-text-fill: #d32f2f;");
+            txt_Mensaje.setText("Seleccione una fila para eliminar.");
+            return;
+        }
+
+        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmacion.setTitle("Confirmar eliminación");
+        confirmacion.setHeaderText(null);
+        confirmacion.setContentText("¿Eliminar al cliente " + clienteSeleccionado.getNombreCompleto() + "?");
+
+        if (confirmacion.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
+            try {
+                boolean eliminado = daOcliente.eliminar(clienteSeleccionado.getRut());
+                if (eliminado) {
+                    listar();
+                    txt_Mensaje.setStyle("-fx-text-fill: #2e7d32;");
+                    txt_Mensaje.setText("Cliente eliminado correctamente.");
+                } else {
+                    txt_Mensaje.setStyle("-fx-text-fill: #d32f2f;");
+                    txt_Mensaje.setText("No se encontró el cliente para eliminar.");
+                }
+            } catch (SQLException e) {
+                txt_Mensaje.setStyle("-fx-text-fill: #d32f2f;");
+                txt_Mensaje.setText("Error al eliminar: el cliente tiene pedidos asociados.");
+                e.printStackTrace();
+            }
+        }
+    }
 }
 
 /*
