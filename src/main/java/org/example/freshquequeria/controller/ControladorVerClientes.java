@@ -37,6 +37,8 @@ public class ControladorVerClientes {
     private Button btn_Recargar;
     @FXML
     private ComboBox cmb_VerTipo;
+    @FXML
+    private Label txt_Mensaje;
 
     private final Conexion db = new Conexion();
     private final ClienteJdbcDAO daOcliente = new ClienteJdbcDAO(db);
@@ -53,7 +55,10 @@ public class ControladorVerClientes {
             } catch (IOException e) {
                 e.printStackTrace();
             }
+        }else{
+            txt_Mensaje.setText("seleccione una fila para editar");
         }
+
     }
 
     @FXML
