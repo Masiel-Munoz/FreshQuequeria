@@ -34,20 +34,36 @@ public class ClienteJdbcDAO {
     }
 
     public void guardar(Cliente x) throws SQLException {
-        String sql = """
-                INSERT INTO cliente (rut, nombre_completo, telefono)
-                VALUES (?, ?, ?)
-                ON CONFLICT(rut) DO UPDATE SET
-                nombre_completo = excluded.nombre_completo,
-                telefono = excluded.telefono
-                """;
+        String sqlCheck = "SELECT COUNT(*) FROM cliente WHERE rut = ?";
+        String sqlUpdate = "UPDATE cliente SET nombre_completo = ?, telefono = ? WHERE rut = ?";
+        String sqlInsert = "INSERT INTO cliente (rut, nombre_completo, telefono) VALUES (?, ?, ?)";
 
-        try (Connection c = db.abrir(); PreparedStatement p = c.prepareStatement(sql)) {
+        try (Connection c = db.abrir()) {
+            boolean existe = false;
+            try (PreparedStatement pCheck = c.prepareStatement(sqlCheck)) {
+                pCheck.setString(1, x.getRut());
+                try (ResultSet r = pCheck.executeQuery()) {
+                    if (r.next()) {
+                        existe = r.getInt(1) > 0;
+                    }
+                }
+            }
 
-            p.setString(1, x.getRut());
-            p.setString(2, x.getNombreCompleto());
-            p.setString(3, x.getTelefono());
-            p.executeUpdate();
+            if (existe) {
+                try (PreparedStatement pUpd = c.prepareStatement(sqlUpdate)) {
+                    pUpd.setString(1, x.getNombreCompleto());
+                    pUpd.setString(2, x.getTelefono());
+                    pUpd.setString(3, x.getRut());
+                    pUpd.executeUpdate();
+                }
+            } else {
+                try (PreparedStatement pIns = c.prepareStatement(sqlInsert)) {
+                    pIns.setString(1, x.getRut());
+                    pIns.setString(2, x.getNombreCompleto());
+                    pIns.setString(3, x.getTelefono());
+                    pIns.executeUpdate();
+                }
+            }
         }
     }
 

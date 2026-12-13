@@ -3,25 +3,38 @@ package org.example.freshquequeria.utilities;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.Window;
 import org.example.freshquequeria.HelloApplication;
 
 import java.io.IOException;
 
-public final class Ventana { //final es usado para que no se creen subclases en base a esta
-    private Ventana(){};
+public final class Ventana {
+    private Ventana() {}
 
-    public static <T> T abrir(Window window, String archivo, String titulo) throws IOException {        //se hace uso de java generics,
-                                                                                                        // haciendo que <T> sea capaz de sostener diferentes tipos de datos
-        FXMLLoader loader = new FXMLLoader(HelloApplication.class.getResource("/view/"+archivo+".fxml"));
+    public static <T> T abrir(Window window, String archivo, String titulo) throws IOException {
+        return abrir(window, archivo, titulo, null);
+    }
+
+    public static <T> T abrir(Window window, String archivo, String titulo, Runnable alCerrar) throws IOException {
+        FXMLLoader loader = new FXMLLoader(HelloApplication.class.getResource("/view/" + archivo + ".fxml"));
         Parent root = loader.load();
 
-        Stage stage = new Stage(); //procesos para cargar la vista
+        Stage stage = new Stage();
         stage.setTitle(titulo);
         stage.setScene(new Scene(root));
 
+        if (window != null) {
+            stage.initOwner(window);
+            stage.initModality(Modality.WINDOW_MODAL);
+        }
+
+        if (alCerrar != null) {
+            stage.setOnHidden(event -> alCerrar.run());
+        }
+
         stage.show();
-        return loader.getController(); //retorna el controller para el envio de datos
+        return loader.getController();
     }
 }

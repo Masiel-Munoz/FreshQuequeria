@@ -34,8 +34,6 @@ public class ControladorVerClientes {
     @FXML
     private Button btn_Eliminar;
     @FXML
-    private Button btn_Recargar;
-    @FXML
     private ComboBox cmb_VerTipo;
     @FXML
     private Label txt_Mensaje;
@@ -50,15 +48,14 @@ public class ControladorVerClientes {
         if (clienteSeleccionado != null) {
             try {
                 Window window = tbl_Clientes.getScene().getWindow();
-                ControladorCliente controlador = Ventana.abrir(window, "Datos_Cliente", "Editar");
+                ControladorCliente controlador = Ventana.abrir(window, "Datos_Cliente", "Editar", this::listar);
                 controlador.CargarDatos(clienteSeleccionado);
             } catch (IOException e) {
                 e.printStackTrace();
             }
-        }else{
+        } else {
             txt_Mensaje.setText("seleccione una fila para editar");
         }
-
     }
 
     @FXML

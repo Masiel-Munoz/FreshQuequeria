@@ -18,7 +18,7 @@ public class Cliente {
             throw new IllegalArgumentException("El RUT no puede estar vacío.");
         }
 
-        String rutLimpio = rut.trim().toUpperCase();//Quita los espacios de los lados y convierte la k en mayúscula al ingresarse.
+        String rutLimpio = rut.trim().replace(".", "").replace("-", "").toUpperCase();
 
         if (rutLimpio.length() < 8 || rutLimpio.length() > 9) {//Verifica el largo del rut.
             throw new IllegalArgumentException("RUT inválido, no debe tener puntos ni guion (ej: 12345678K).");

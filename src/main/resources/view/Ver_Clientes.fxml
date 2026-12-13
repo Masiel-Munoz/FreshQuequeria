@@ -11,19 +11,18 @@
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="387.0" prefWidth="726.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.freshquequeria.controller.ControladorVerClientes">
    <children>
-      <TextField fx:id="txf_BusquedaRut" layoutX="14.0" layoutY="40.0" prefHeight="26.0" prefWidth="587.0" promptText="Buscar por rut" />
+      <TextField fx:id="txf_BusquedaRut" layoutX="14.0" layoutY="40.0" prefHeight="26.0" prefWidth="587.0" promptText="Buscar por RUT" />
       <TableView fx:id="tbl_Clientes" layoutX="14.0" layoutY="79.0" prefHeight="294.0" prefWidth="587.0">
         <columns>
-          <TableColumn fx:id="col_Rut" prefWidth="112.79995346069336" text="Rut" />
+          <TableColumn fx:id="col_Rut" prefWidth="112.79995346069336" text="RUT" />
           <TableColumn fx:id="col_Nombre" prefWidth="273.0" text="Nombre" />
-            <TableColumn fx:id="col_Telefono" prefWidth="96.0" text="Telefono" />
+            <TableColumn fx:id="col_Telefono" prefWidth="96.0" text="Teléfono" />
             <TableColumn fx:id="col_idProducto" prefWidth="104.0" text="Producto" />
         </columns>
       </TableView>
       <Button fx:id="btn_Editar" layoutX="620.0" layoutY="79.0" mnemonicParsing="false" onAction="#editar" prefHeight="25.0" prefWidth="86.0" text="Editar" />
       <Button fx:id="btn_Eliminar" layoutX="620.0" layoutY="115.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="86.0" text="Eliminar" />
-      <Button fx:id="btn_Recargar" layoutX="618.0" layoutY="153.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="86.0" text="Recargar" />
-      <ComboBox fx:id="cmb_VerTipo" layoutX="618.0" layoutY="189.0" prefHeight="26.0" prefWidth="86.0" promptText="Ver tipo" />
+      <ComboBox fx:id="cmb_VerTipo" layoutX="620.0" layoutY="152.0" prefHeight="26.0" prefWidth="86.0" promptText="Ver tipo" />
       <Label layoutX="14.0" layoutY="6.0" text="TABLA DE CLIENTES">
          <font>
             <Font name="Arial Black" size="20.0" />
