@@ -66,7 +66,7 @@ public class ProductoJdbcDAO implements ProductoDAO {
                     );
                     case "Queque" -> new Queque(
                             id, cliente, unidades, delivery, ubicacion, fecha, hora, estado,
-                            r.getString("complemento_queque")
+                            r.getString("complemento_queque"), r.getString("Sabor_queque")
                     );
                     default -> throw new SQLException("Producto desconocido en BD: " + tipo);
                 };
@@ -84,8 +84,8 @@ public class ProductoJdbcDAO implements ProductoDAO {
                 cliente_rut, tipo_producto, unidades, delivery, ubicacion, fecha, hora, estado, valor,
                 porcentaje_cacao, textura_brownie,
                 sabor_cupcake, decorado_crema_cupcake, relleno_cupcake,
-                complemento_queque)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                complemento_queque,Sabor_queque)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """;
 
         try (Connection c = db.abrir();
@@ -103,7 +103,7 @@ public class ProductoJdbcDAO implements ProductoDAO {
                     cliente_rut = ?, tipo_producto = ?, unidades = ?, delivery = ?, ubicacion = ?, fecha = ?, hora = ?, estado = ?, valor = ?,
                     porcentaje_cacao = ?, textura_brownie = ?,
                     sabor_cupcake = ?, decorado_crema_cupcake = ?, relleno_cupcake = ?,
-                    complemento_queque = ?
+                    complemento_queque = ?, Sabor_queque = ?
                 WHERE id = ?
                 """;
 
@@ -171,5 +171,29 @@ public class ProductoJdbcDAO implements ProductoDAO {
                 p.setString(15, qq.getComplementoQueque());
             }
         }
+    }
+
+    public Cliente buscarCliente(String rut) throws SQLException {
+        String sql = "SELECT rut, nombre_completo, telefono FROM cliente WHERE rut = ?";
+
+        try (Connection c = db.abrir();
+             PreparedStatement p = c.prepareStatement(sql);) {
+            p.setString(1, rut);
+
+            try {
+                ResultSet r = p.executeQuery();
+
+                if (r.next()) {
+                    return new Cliente(
+                            r.getString("rut"),
+                            r.getString("nombre_completo"),
+                            r.getString("telefono"));
+                }
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
+            return null;
+        }
+
     }
 }

@@ -1,5 +1,6 @@
 package org.example.freshquequeria.dao;
 
+import org.example.freshquequeria.model.Cliente;
 import org.example.freshquequeria.model.Producto;
 
 import java.sql.SQLException;
@@ -13,4 +14,6 @@ public interface ProductoDAO {
     void actualizar(Producto producto) throws SQLException ;
 
     void eliminar(int id) throws SQLException;
+
+    Cliente buscarCliente(String rut) throws SQLException;
 }

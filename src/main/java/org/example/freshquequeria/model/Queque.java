@@ -7,16 +7,23 @@ public class Queque extends Producto {
     private static final long RECARGO_NUECES = 1500L;
 
     private String complementoQueque;
+    //cuarentena
+    private String SaborQueque;
 
     public Queque(int id, Cliente cliente, int unidades, boolean delivery, String ubicacion, String fecha, String hora, String estado,
-                  String complementoQueque) {
+                  String complementoQueque, String SaborQueque) {
         super(id, cliente, unidades, delivery, ubicacion, fecha, hora, estado);
         setComplementoQueque(complementoQueque);
+        setSaborQueque(SaborQueque);
     }
+
+
 
     public String getComplementoQueque() {
         return complementoQueque;
     }
+
+    public String getSaborQueque(){return SaborQueque;}
 
     public void setComplementoQueque(String complementoQueque) {
         if (complementoQueque == null || complementoQueque.isBlank()) {
@@ -24,6 +31,10 @@ public class Queque extends Producto {
         } else {
             this.complementoQueque = complementoQueque;
         }
+    }
+
+    private void setSaborQueque(String saborQueque) {
+        this.SaborQueque = saborQueque;
     }
 
     @Override
