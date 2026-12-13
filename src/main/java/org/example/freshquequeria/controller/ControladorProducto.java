@@ -7,10 +7,9 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Window;
 import org.example.freshquequeria.config.Conexion;
 import org.example.freshquequeria.dao.ProductoJdbcDAO;
+import org.example.freshquequeria.model.Producto;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
 
 import static org.example.freshquequeria.utilities.Ventana.abrir;
 
@@ -26,13 +25,12 @@ public class ControladorProducto {
     @FXML private Button btn_CrearCliente;
     @FXML private HBox Vbx_DatosBrownie;
     @FXML private TextField txf_PorChoco;
-    @FXML private ComboBox cmb_Tipo;
+    @FXML private ComboBox <String> cmb_Tipo;
     @FXML private HBox Vbx_DatosQueque;
     @FXML private TextField txf_Sabor;
-    @FXML private ComboBox cmb_Complemento;
+    @FXML private ComboBox <String> cmb_Complemento;
     @FXML private HBox Vbx_DatosCupcake;
-    @FXML private ComboBox cmb_Sabor;
-    @FXML private CheckBox chk_sabor;
+    @FXML private CheckBox chk_Sabor;
     @FXML private CheckBox chk_relleno;
     @FXML private Button btn_guardar;
     private String seleccion = null;
@@ -45,14 +43,19 @@ public class ControladorProducto {
     }
 
     @FXML public void initialize() {
-        cmb_Tipo.getItems().addAll("Brownie,Cupcake,Queque");
-        cmb_Tipo.valueProperty().addListener((observable, anterior, nuevo) -> mostrar());
+        cmb_TipoHorneado.getItems().addAll("Brownie","Cupcake","Queque");
+        cmb_Tipo.getItems().addAll("Chewie", "Fudgy", "Cakey");
+        cmb_Complemento.getItems().addAll("Mostacilla", "Chips de chocolate","Nueces");
+        cmb_TipoHorneado.valueProperty().addListener((observable, anterior, nuevo) -> mostrarClase());
+        chk_delivery.selectedProperty().addListener((observable, anterior, nuevo) -> mostrarDireccion());
+        mostrarClase();
+        mostrarDireccion();
     }
 
-    @FXML private void mostrar(){
-        boolean brownie = "Brownie".equals(cmb_Tipo.getValue());
-        boolean cupcake = "Cupcake".equals(cmb_Tipo.getValue());
-        boolean queque = "Queque".equals(cmb_Tipo.getValue());
+    private void mostrarClase(){
+        boolean brownie = "Brownie".equals(cmb_TipoHorneado.getValue());
+        boolean cupcake = "Cupcake".equals(cmb_TipoHorneado.getValue());
+        boolean queque = "Queque".equals(cmb_TipoHorneado.getValue());
         Vbx_DatosBrownie.setVisible(brownie);
         Vbx_DatosBrownie.setManaged(brownie);
         Vbx_DatosCupcake.setVisible(cupcake);
@@ -61,16 +64,42 @@ public class ControladorProducto {
         Vbx_DatosQueque.setManaged(queque);
 
     }
+
+    private void mostrarDireccion(){
+        boolean delivery = chk_delivery.isSelected();
+        Vbx_Direccion.setVisible(delivery);
+        Vbx_Direccion.setManaged(delivery);
+    }
+
+    /*
+
+        private Equipo crearEquipo() {
+        if (tipo.getValue() == null) throw new IllegalArgumentException("Seleccione el tipo de equipo.");
+        if (codigo.getText().isBlank()) throw new IllegalArgumentException("El código es obligatorio.");
+        if (marca.getText().isBlank()) throw new IllegalArgumentException("La marca es obligatoria.");
+        int valorAnio = leerEntero(anio, "El año");
+        if (tipo.getValue().equals("Sonido")) {
+            double valorPotencia;
+            try { valorPotencia = Double.parseDouble(potencia.getText().trim().replace(',', '.')); }
+            catch (NumberFormatException e) { throw new IllegalArgumentException("La potencia debe ser numérica."); }
+            return new EquipoSonido(codigo.getText(), marca.getText(), valorAnio, valorPotencia, microfono.isSelected());
+        }
+        return new EquipoIluminacion(codigo.getText(), marca.getText(), valorAnio,
+                leerEntero(focos, "La cantidad de focos"), controladorIncluido.isSelected());
+    }
+
+    @FXML private void agregar() {
+    try {
+        Equipo equipo = crearEquipo();
+        for (Equipo existente : equipos) {
+            if (existente.getCodigo().equalsIgnoreCase(equipo.getCodigo()))
+                throw new IllegalArgumentException("El código ya está registrado.");
+        }
+        List<Equipo> nuevaLista = new ArrayList<>(equipos); nuevaLista.add(equipo);
+        if (guardar(nuevaLista)) operacionExitosa("Equipo agregado correctamente.");
+    } catch (IllegalArgumentException e) { mensaje.setText(e.getMessage()); }
 }
 
-/*
-    public void CargarDatos(Cliente cliente){
-        seleccion = cliente.getRut();
-        txf_Rut.setText(cliente.getRut() != null ? cliente.getRut() : "");
-        txf_Rut.setDisable(true);
-        txf_Nombre.setText(cliente.getNombreCompleto() != null ? cliente.getNombreCompleto() : "");
-        txf_Telefono.setText(cliente.getTelefono() != null ? cliente.getTelefono() : "");
-    }
 
     //CREAR CLIENTE
     @FXML private void Guardar(){
@@ -91,6 +120,14 @@ public class ControladorProducto {
             e.printStackTrace();
         }
     }
+     */
+
+}
+
+
+
+
+/*
 
     // La lista original almacena ambos tipos; la observable solo muestra el filtro.
     private final List<Equipo> equipos = new ArrayList<>();
@@ -164,4 +201,14 @@ private boolean guardar(List<Equipo> nuevaLista) {
         if (guardar(nuevaLista)) operacionExitosa("Equipo agregado correctamente.");
     } catch (IllegalArgumentException e) { mensaje.setText(e.getMessage()); }
 }
+
+
+
+    public void CargarDatos(Cliente cliente){
+        seleccion = cliente.getRut();
+        txf_Rut.setText(cliente.getRut() != null ? cliente.getRut() : "");
+        txf_Rut.setDisable(true);
+        txf_Nombre.setText(cliente.getNombreCompleto() != null ? cliente.getNombreCompleto() : "");
+        txf_Telefono.setText(cliente.getTelefono() != null ? cliente.getTelefono() : "");
+    }
  */

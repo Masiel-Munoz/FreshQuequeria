@@ -8,10 +8,12 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.AnchorPane;
+import org.example.freshquequeria.dao.ProductoJdbcDAO;
 import org.example.freshquequeria.model.Producto;
 import org.example.freshquequeria.utilities.Ventana;
 
 import java.io.IOException;
+import java.sql.SQLException;
 
 public class ControladorPrincipal {
     @FXML private TextField txtF_BusquedaPorCodigo;
@@ -40,23 +42,8 @@ public class ControladorPrincipal {
         }
     }
 
-    @FXML private void datosProducto(){
-        abrir("Datos_Producto", "Datos producto");
-    }
 
-    @FXML private void datosCliente(){
-        abrir("Datos_Cliente", "Datos Cliente");
-    }
-
-    @FXML private void verClientes(){
-        abrir("Ver_Clientes", "Tabla Clientes");
-    }
-
-    @FXML private void salir() {
-        Platform.exit();
-    }
-
-    @FXML private void Iniciar(){
+    @FXML private void initialize(){
         col_Codigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
         col_Tipo.setCellValueFactory(new PropertyValueFactory<>("tipo"));
         col_Cliente.setCellValueFactory(new PropertyValueFactory<>("cliente"));
@@ -75,25 +62,43 @@ public class ControladorPrincipal {
     @FXML private void listar() {
         try {
             tbl_Datos.setItems(FXCollections.observableArrayList());
-            datosProducto();
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
     }
 
+    @FXML private void datosProducto(){
+        abrir("Datos_Producto", "Datos producto");
+    }
+
+    @FXML private void datosCliente(){
+        abrir("Datos_Cliente", "Datos Cliente");
+    }
+
+    @FXML private void verClientes(){
+        abrir("Ver_Clientes", "Tabla Clientes");
+    }
+
+    @FXML private void salir() {
+        Platform.exit();
+    }
+
     @FXML private void eliminar(){
-        if(seleccion==0) {
-            txt_mensaje.setText("Seleccione una fila.");
+        System.out.println("comming soon");
+        /*
+        Producto Selection =  tbl_Datos.getSelectionModel().getSelectedItem();
+        if (Selection == null){
+            txt_mensaje.setText("seleccione una fila");
             return;
         }
-        /*
         try {
-        dao.eliminar(seleccionado);
-        } catch(Exception ex) {
-        return;
+            ProductoJdbcDAO.eliminar(Selection.getCodigo());
+        } catch (SQLException e) {
+            txt_mensaje.setText("error al eliminar: " + e);
+            e.printStackTrace();
         }
         listar();
-        setText.setText("Registro eliminado.");
+
          */
     }
 
