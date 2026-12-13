@@ -1,6 +1,9 @@
 package org.example.freshquequeria.controller;
 
 import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
+import javafx.collections.transformation.SortedList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -17,13 +20,13 @@ public class ControladorVerClientes {
     @FXML
     private TextField txf_BusquedaRut;
     @FXML
-    private TableView tbl_Clientes;
+    private TableView<Cliente> tbl_Clientes;
     @FXML
-    private TableColumn col_Rut;
+    private TableColumn<Cliente, String> col_Rut;
     @FXML
-    private TableColumn col_Nombre;
+    private TableColumn<Cliente, String> col_Nombre;
     @FXML
-    private TableColumn col_Telefono;
+    private TableColumn<Cliente, String> col_Telefono;
     @FXML
     private TableColumn col_idProducto;
     @FXML
@@ -34,35 +37,54 @@ public class ControladorVerClientes {
     private Button btn_Recargar;
     @FXML
     private ComboBox cmb_VerTipo;
-    @FXML
-    private String Seleccion = null;
+
     private final Conexion db = new Conexion();
     private final ClienteJdbcDAO daOcliente = new ClienteJdbcDAO(db);
+    private final ObservableList<Cliente> listaClientes = FXCollections.observableArrayList();
 
     @FXML
-    private void editar(){
-        Cliente Seleccion = (Cliente) tbl_Clientes.getSelectionModel().getSelectedItem();
-        if (Seleccion != null){
-            try{
+    private void editar() {
+        Cliente clienteSeleccionado = tbl_Clientes.getSelectionModel().getSelectedItem();
+        if (clienteSeleccionado != null) {
+            try {
                 Window window = tbl_Clientes.getScene().getWindow();
-                ControladorCliente controlador = Ventana.abrir(window,"Datos_Cliente","Editar");
-                controlador.CargarDatos(Seleccion);
-            }catch (IOException e){
+                ControladorCliente controlador = Ventana.abrir(window, "Datos_Cliente", "Editar");
+                controlador.CargarDatos(clienteSeleccionado);
+            } catch (IOException e) {
                 e.printStackTrace();
             }
         }
     }
 
-    @FXML private void initialize() {
+    @FXML
+    private void initialize() {
         col_Rut.setCellValueFactory(new PropertyValueFactory<>("rut"));
         col_Nombre.setCellValueFactory(new PropertyValueFactory<>("nombreCompleto"));
         col_Telefono.setCellValueFactory(new PropertyValueFactory<>("telefono"));
+
+        FilteredList<Cliente> listaFiltrada = new FilteredList<>(listaClientes, c -> true);
+
+        txf_BusquedaRut.textProperty().addListener((observable, oldValue, newValue) -> {
+            listaFiltrada.setPredicate(cliente -> {
+                if (newValue == null || newValue.isBlank()) {
+                    return true;
+                }
+                String filtro = newValue.trim().toUpperCase();
+                return cliente.getRut().toUpperCase().contains(filtro);
+            });
+        });
+
+        SortedList<Cliente> listaOrdenada = new SortedList<>(listaFiltrada);
+        listaOrdenada.comparatorProperty().bind(tbl_Clientes.comparatorProperty());
+        tbl_Clientes.setItems(listaOrdenada);
+
         listar();
     }
 
-    @FXML private void listar(){
+    @FXML
+    private void listar() {
         try {
-            tbl_Clientes.setItems(FXCollections.observableArrayList(daOcliente.mostrar()));
+            listaClientes.setAll(daOcliente.mostrar());
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
