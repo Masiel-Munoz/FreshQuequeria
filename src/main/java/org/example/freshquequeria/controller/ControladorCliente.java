@@ -26,7 +26,7 @@ public class ControladorCliente {
 
     @FXML private void verClientes() throws IOException {
         Window owner = btn_VerClientes.getScene().getWindow();
-        abrir(owner, "Ver_Clientes", "Ver Clientes");
+        abrir(owner, "Ver_Clientes", "Ver clientes");
     }
 
     public void CargarDatos(Cliente cliente) {
@@ -44,7 +44,7 @@ public class ControladorCliente {
 
         if (rut.isBlank() && nombre_completo.isBlank() && telefono.isBlank()) {
             txt_mensaje.setStyle("-fx-text-fill: #d32f2f;");
-            txt_mensaje.setText("Error al guardar: Complete los datos");
+            txt_mensaje.setText("Error al guardar: Complete los datos.");
             return;
         }
 
@@ -52,7 +52,7 @@ public class ControladorCliente {
             Cliente cliente = new Cliente(rut, nombre_completo, telefono);
             daOcliente.guardar(cliente);
             txt_mensaje.setStyle("-fx-text-fill: #2e7d32;");
-            txt_mensaje.setText("Cliente guardado");
+            txt_mensaje.setText("Cliente guardado.");
         } catch (Exception e) {
             txt_mensaje.setStyle("-fx-text-fill: #d32f2f;");
             txt_mensaje.setText("Error al guardar: " + e.getMessage());
