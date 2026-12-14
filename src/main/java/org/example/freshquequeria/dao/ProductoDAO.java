@@ -14,4 +14,6 @@ public interface ProductoDAO {
     void actualizar(Producto producto) throws SQLException ;
 
     void eliminar(int id) throws SQLException;
+
+    int obtenerSiguienteId() throws SQLException;
 }

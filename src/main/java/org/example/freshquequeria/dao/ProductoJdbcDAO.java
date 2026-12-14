@@ -174,4 +174,17 @@ public class ProductoJdbcDAO implements ProductoDAO {
             p.setString(16, qq.getSaborQueque());
         }
     }
+
+    @Override
+    public int obtenerSiguienteId() throws SQLException {
+        String sql = "SELECT COALESCE(MAX(id), 0) + 1 FROM producto";
+        try (Connection conn = db.abrir();
+             PreparedStatement ps = conn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            if (rs.next()) {
+                return rs.getInt(1);
+            }
+        }
+        return 1;
+    }
 }

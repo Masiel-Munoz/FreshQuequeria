@@ -72,7 +72,7 @@ public class Cupcake extends Producto {
     @Override
     public long getValor() {
         long precioUnitario = PRECIO_BASE_UNIDAD;
-        if ("Cacao".equals(saborCupcake)) {
+        if ("Chocolate".equals(saborCupcake)) {
             precioUnitario += RECARGO_SABOR_CACAO;
         }
 

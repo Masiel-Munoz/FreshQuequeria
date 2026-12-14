@@ -16,7 +16,7 @@
    <children>
       <MenuBar fx:id="MenuBar" layoutY="-1.0" prefHeight="30.0" prefWidth="793.0">
         <menus>
-            <Menu mnemonicParsing="false" text="Nueva orden">
+            <Menu mnemonicParsing="false" text="Nuevo pedido">
                 <MenuItem onAction="#datosProducto" text="Crear orden" />
             </Menu>
             <Menu mnemonicParsing="false" text="Nuevo cliente">

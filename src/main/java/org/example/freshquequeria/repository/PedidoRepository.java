@@ -64,4 +64,8 @@ public class PedidoRepository {
     public boolean eliminarCliente(String rut) throws SQLException { //Elimina un cliente por su RUT.
         return clienteDAO.eliminar(rut);
     }
+
+    public int obtenerSiguienteId() throws SQLException {//Obtiene el código del próximo producto a crear.
+        return productoDAO.obtenerSiguienteId();
+    }
 }
