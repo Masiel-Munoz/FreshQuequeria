@@ -111,7 +111,7 @@ public class ProductoJdbcDAO implements ProductoDAO {
              PreparedStatement p = c.prepareStatement(sql)) {
 
             cargar(p, producto);
-            p.setInt(16, producto.getId());
+            p.setInt(17, producto.getId());
             p.executeUpdate();
         }
     }
@@ -151,6 +151,7 @@ public class ProductoJdbcDAO implements ProductoDAO {
         p.setNull(13, Types.INTEGER);//decorado_crema_cupcake
         p.setNull(14, Types.VARCHAR);//relleno_cupcake
         p.setNull(15, Types.VARCHAR);//complemento_queque
+        p.setNull(16, Types.VARCHAR);//sabor_queque
 
         if (producto instanceof Brownie bw) {
             p.setInt(10, bw.getPorcentajeCacao());
@@ -170,30 +171,7 @@ public class ProductoJdbcDAO implements ProductoDAO {
             } else {
                 p.setString(15, qq.getComplementoQueque());
             }
+            p.setString(16, qq.getSaborQueque());
         }
-    }
-
-    public Cliente buscarCliente(String rut) throws SQLException {
-        String sql = "SELECT rut, nombre_completo, telefono FROM cliente WHERE rut = ?";
-
-        try (Connection c = db.abrir();
-             PreparedStatement p = c.prepareStatement(sql);) {
-            p.setString(1, rut);
-
-            try {
-                ResultSet r = p.executeQuery();
-
-                if (r.next()) {
-                    return new Cliente(
-                            r.getString("rut"),
-                            r.getString("nombre_completo"),
-                            r.getString("telefono"));
-                }
-            } catch (SQLException e) {
-                throw new RuntimeException(e);
-            }
-            return null;
-        }
-
     }
 }

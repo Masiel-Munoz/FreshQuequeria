@@ -8,7 +8,7 @@ public class Queque extends Producto {
 
     private String complementoQueque;
     //cuarentena
-    private String SaborQueque;
+    private String saborQueque;
 
     public Queque(int id, Cliente cliente, int unidades, boolean delivery, String ubicacion, String fecha, String hora, String estado,
                   String complementoQueque, String SaborQueque) {
@@ -23,7 +23,9 @@ public class Queque extends Producto {
         return complementoQueque;
     }
 
-    public String getSaborQueque(){return SaborQueque;}
+    public String getSaborQueque(){
+        return saborQueque;
+    }
 
     public void setComplementoQueque(String complementoQueque) {
         if (complementoQueque == null || complementoQueque.isBlank()) {
@@ -34,7 +36,11 @@ public class Queque extends Producto {
     }
 
     private void setSaborQueque(String saborQueque) {
-        this.SaborQueque = saborQueque;
+        if (saborQueque == null || saborQueque.isBlank()) {
+            this.saborQueque = "Vainilla";//Valor por defecto.
+        } else {
+            this.saborQueque = saborQueque;
+        }
     }
 
     @Override

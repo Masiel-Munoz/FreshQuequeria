@@ -16,34 +16,50 @@ import java.io.IOException;
 import java.sql.SQLException;
 
 public class ControladorPrincipal {
-    @FXML private TextField txtF_BusquedaPorCodigo;
-    @FXML private TableView <Producto> tbl_Datos;
-    @FXML private TableColumn <Producto, String> col_Codigo;
-    @FXML private TableColumn <Producto, String> col_Tipo;
-    @FXML private TableColumn <Producto, String> col_Cliente;
-    @FXML private TableColumn <Producto, String> col_Delivery;
-    @FXML private TableColumn <Producto, String> col_FechaEntrega;
-    @FXML private TableColumn <Producto, Integer> col_Valor;
-    @FXML private TableColumn <Producto, String> col_Estado;
-    @FXML private Button btn_Editar;
-    @FXML private Button btn_Eliminar;
-    @FXML private Button btn_Recargar;
-    @FXML private ComboBox btn_VerTipo;
-    @FXML private Label txt_mensaje;
-    @FXML private AnchorPane base;
-    private int seleccion=0;
+    @FXML
+    private TextField txtF_BusquedaPorCodigo;
+    @FXML
+    private TableView<Producto> tbl_Datos;
+    @FXML
+    private TableColumn<Producto, String> col_Codigo;
+    @FXML
+    private TableColumn<Producto, String> col_Tipo;
+    @FXML
+    private TableColumn<Producto, String> col_Cliente;
+    @FXML
+    private TableColumn<Producto, String> col_Delivery;
+    @FXML
+    private TableColumn<Producto, String> col_FechaEntrega;
+    @FXML
+    private TableColumn<Producto, Integer> col_Valor;
+    @FXML
+    private TableColumn<Producto, String> col_Estado;
+    @FXML
+    private Button btn_Editar;
+    @FXML
+    private Button btn_Eliminar;
+    @FXML
+    private Button btn_Recargar;
+    @FXML
+    private ComboBox cmb_VerTipo;
+    @FXML
+    private Label txt_mensaje;
+    @FXML
+    private AnchorPane base;
+    private int seleccion = 0;
 
-    private void abrir(String archivo, String titulo){
-        try{
-            Ventana.abrir(base.getScene().getWindow(),archivo,titulo);
-        }
-        catch (IOException e) {
+    private void abrir(String archivo, String titulo) {
+        try {
+            Ventana.abrir(base.getScene().getWindow(), archivo, titulo);
+        } catch (IOException e) {
             throw new RuntimeException(e);
         }
     }
 
 
-    @FXML private void initialize(){
+    @FXML
+    private void initialize() {
+        cmb_VerTipo.getItems().addAll("Brownie","Cupcake","Queque");
         col_Codigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
         col_Tipo.setCellValueFactory(new PropertyValueFactory<>("tipo"));
         col_Cliente.setCellValueFactory(new PropertyValueFactory<>("cliente"));
@@ -53,7 +69,7 @@ public class ControladorPrincipal {
         col_Estado.setCellValueFactory(new PropertyValueFactory<>("estado"));
         tbl_Datos.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<Producto>() {
             @Override
-            public void changed(ObservableValue <? extends Producto> o, Producto antes, Producto ahora) {
+            public void changed(ObservableValue<? extends Producto> o, Producto antes, Producto ahora) {
             }
         });
         listar();
@@ -103,7 +119,7 @@ public class ControladorPrincipal {
     }
 
     @FXML private void editar(){
-
+        System.out.println("comming soon");
     }
 
 }
