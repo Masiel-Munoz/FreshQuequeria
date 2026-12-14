@@ -54,7 +54,7 @@ public class ControladorVerClientes {
                 e.printStackTrace();
             }
         } else {
-            txt_Mensaje.setText("seleccione una fila para editar");
+            txt_Mensaje.setText("Seleccione una fila para editar.");
         }
     }
 
