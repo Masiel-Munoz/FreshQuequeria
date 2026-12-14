@@ -64,7 +64,7 @@ public class ControladorProducto {
     @FXML
     private Label txt_mensaje;
     @FXML
-    private ComboBox cmb_estado;
+    private ComboBox<String> cmb_estado;
 
     private Producto productoActual = null;
     private final Conexion db = new Conexion();
@@ -145,6 +145,15 @@ public class ControladorProducto {
 
         cmb_estado.getItems().addAll("Pedido recibido", "En preparación", "Esperando retiro", "En camino", "Retirado", "Entregado");
         cmb_estado.setValue("Pedido recibido");
+
+        // Al abrir la ventana por primera vez, carga las opciones según cómo parta chk_delivery
+        actualizarOpcionesEstado();
+
+// Cada vez que se marque o desmarque Delivery, actualiza la lista al instante
+        chk_delivery.selectedProperty().addListener((obs, antes, ahora) -> {
+            actualizarOpcionesEstado();
+
+        });
     }
 
     private void actualizarCodigo() {
@@ -173,6 +182,38 @@ public class ControladorProducto {
         }
     }
 
+    private void actualizarOpcionesEstado() {
+        // 1. Guardamos qué estado estaba seleccionado antes de cambiar la lista
+        String estadoAnterior = cmb_estado.getValue();
+        boolean esDelivery = chk_delivery.isSelected();
+
+        // 2. Cargamos solo las opciones permitidas según el check
+        cmb_estado.getItems().clear();
+        if (esDelivery) {
+            cmb_estado.getItems().addAll(
+                    "Pedido recibido",
+                    "En preparación",
+                    "En camino",
+                    "Entregado"
+            );
+        } else {
+            cmb_estado.getItems().addAll(
+                    "Pedido recibido",
+                    "En preparación",
+                    "Esperando retiro",
+                    "Retirado"
+            );
+        }
+
+        // 3. Si el estado anterior sigue siendo válido en la nueva lista (ej. "En preparación"), lo mantenemos.
+        //    Si no era válido (ej. estaba en "En camino" y quitaron delivery), vuelve seguro a "Pedido recibido".
+        if (estadoAnterior != null && cmb_estado.getItems().contains(estadoAnterior)) {
+            cmb_estado.setValue(estadoAnterior);
+        } else {
+            cmb_estado.setValue("Pedido recibido");
+        }
+    }
+
     private void actualizarRangoUnidades() {
         String tipo = cmb_TipoHorneado.getValue();
         if (tipo == null) return;
@@ -191,6 +232,7 @@ public class ControladorProducto {
         actualizarCodigo();
 
         chk_delivery.setSelected(producto.isDelivery());
+        cmb_estado.setValue(producto.getEstado());
         txf_Direccion.setText(producto.isDelivery() ? producto.getUbicacion() : "");
         txf_HoraEntrega.setText(producto.getHora());
 
@@ -295,8 +337,7 @@ public class ControladorProducto {
         }
 
         String fecha = fechaOrden.format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
-        String estado = (productoActual == null) ? "Pedido recibido" : productoActual.getEstado();
-
+        String estado = cmb_estado.getValue();
         try {
             spn_unidades.commitValue();
         } catch (Exception e) {
