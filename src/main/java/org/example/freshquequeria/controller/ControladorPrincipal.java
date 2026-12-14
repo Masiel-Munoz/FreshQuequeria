@@ -108,7 +108,6 @@ public class ControladorPrincipal {
         });
 
         col_Estado.setCellValueFactory(new PropertyValueFactory<>("estado"));
-        col_Estado.setCellValueFactory(new PropertyValueFactory<>("estado"));
         tbl_Datos.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<Producto>() {
             @Override
             public void changed(ObservableValue<? extends Producto> o, Producto antes, Producto ahora) {

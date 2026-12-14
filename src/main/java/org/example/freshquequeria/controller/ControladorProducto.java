@@ -63,6 +63,8 @@ public class ControladorProducto {
     private CheckBox chk_decorado;
     @FXML
     private Label txt_mensaje;
+    @FXML
+    private ComboBox cmb_estado;
 
     private Producto productoActual = null;
     private final Conexion db = new Conexion();
@@ -140,6 +142,9 @@ public class ControladorProducto {
 
         txf_Codigo.setFocusTraversable(false);
         Platform.runLater(() -> cmb_RutCliente.requestFocus());
+
+        cmb_estado.getItems().addAll("Pedido recibido", "En preparación", "Esperando retiro", "En camino", "Retirado", "Entregado");
+        cmb_estado.setValue("Pedido recibido");
     }
 
     private void actualizarCodigo() {

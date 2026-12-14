@@ -42,30 +42,30 @@
          </font>
       </Label>
       <ComboBox fx:id="cmb_TipoHorneado" layoutX="15.0" layoutY="185.0" prefWidth="150.0" promptText="Seleccionar producto" />
-      <Label layoutX="272.0" layoutY="100.0" text="Fecha de entrega:">
+      <Label layoutX="272.0" layoutY="155.0" text="Fecha de entrega:">
          <font>
             <Font name="System Bold" size="12.0" />
          </font>
       </Label>
-      <DatePicker fx:id="dt_FechaEntrega" layoutX="271.0" layoutY="122.0" prefHeight="26.0" prefWidth="197.0" />
-      <Label layoutX="270.0" layoutY="148.0" prefHeight="15.0" prefWidth="142.0" text="Minimo: 2 dias despues de hoy,">
+      <DatePicker fx:id="dt_FechaEntrega" layoutX="271.0" layoutY="177.0" prefHeight="26.0" prefWidth="197.0" />
+      <Label layoutX="270.0" layoutY="203.0" prefHeight="15.0" prefWidth="142.0" text="Minimo: 2 dias despues de hoy,">
          <font>
             <Font size="10.0" />
          </font>
       </Label>
-      <Label layoutX="270.0" layoutY="160.0" text="Maximo 30 dias despues de hoy">
+      <Label layoutX="270.0" layoutY="215.0" text="Maximo 30 dias despues de hoy">
          <font>
             <Font size="10.0" />
          </font>
       </Label>
-      <Label layoutX="271.0" layoutY="182.0" text="Hora de entrega:">
+      <Label layoutX="271.0" layoutY="245.0" text="Hora de entrega:">
          <font>
             <Font name="System Bold" size="12.0" />
          </font>
       </Label>
-      <TextField fx:id="txf_HoraEntrega" layoutX="270.0" layoutY="200.0" prefHeight="26.0" prefWidth="198.0" promptText="Ejemplo: 10:30" />
-      <CheckBox fx:id="chk_delivery" layoutX="270.0" layoutY="239.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="74.0" text="Delivery" />
-      <VBox fx:id="Vbx_Direccion" layoutX="270.0" layoutY="271.0" prefWidth="187.0">
+      <TextField fx:id="txf_HoraEntrega" layoutX="270.0" layoutY="263.0" prefHeight="26.0" prefWidth="198.0" promptText="Ejemplo: 10:30" />
+      <CheckBox fx:id="chk_delivery" layoutX="270.0" layoutY="302.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="74.0" text="Delivery" />
+      <VBox fx:id="Vbx_Direccion" layoutX="270.0" layoutY="334.0" prefWidth="187.0">
          <children>
             <Label text="Ubicación:">
                <font>
@@ -124,13 +124,19 @@
             </VBox>
          </children>
       </StackPane>
-      <Button fx:id="btn_guardar" layoutX="14.0" layoutY="385.0" mnemonicParsing="false" onAction="#Guardar" prefWidth="70.0" text="Guardar" />
-      <Label fx:id="txt_mensaje" layoutX="95.0" layoutY="389.0" prefWidth="375.0" />
+      <Button fx:id="btn_guardar" layoutX="16.0" layoutY="369.0" mnemonicParsing="false" onAction="#Guardar" prefWidth="70.0" text="Guardar" />
+      <Label fx:id="txt_mensaje" layoutX="7.0" layoutY="403.0" prefWidth="375.0" />
       <Label layoutX="271.0" layoutY="55.0" text="Unidades:">
          <font>
             <Font name="System Bold" size="12.0" />
          </font>
       </Label>
       <Spinner fx:id="spn_unidades" layoutX="338.0" layoutY="52.0" prefHeight="25.0" prefWidth="70.0" />
+      <Label layoutX="272.0" layoutY="89.0" text="Estado:">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Label>
+      <ComboBox fx:id="cmb_estado" layoutX="271.0" layoutY="110.0" prefHeight="25.0" prefWidth="150.0" />
    </children>
 </AnchorPane>
