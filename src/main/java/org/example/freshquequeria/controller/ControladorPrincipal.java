@@ -9,6 +9,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.AnchorPane;
+import javafx.stage.Window;
 import org.example.freshquequeria.config.Conexion;
 import org.example.freshquequeria.dao.ProductoJdbcDAO;
 import org.example.freshquequeria.model.Producto;
@@ -63,8 +64,9 @@ public class ControladorPrincipal {
     }
 
 
-    @FXML private void initialize() {
-        cmb_VerTipo.getItems().addAll("Brownie","Cupcake","Queque");
+    @FXML
+    private void initialize() {
+        cmb_VerTipo.getItems().addAll("Brownie", "Cupcake", "Queque");
         col_Codigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
         col_Tipo.setCellValueFactory(new PropertyValueFactory<>("tipo"));
         col_Cliente.setCellValueFactory(new PropertyValueFactory<>("cliente"));
@@ -80,7 +82,8 @@ public class ControladorPrincipal {
         listar();
     }
 
-    @FXML private void listar() {
+    @FXML
+    private void listar() {
         try {
             tbl_Datos.setItems(FXCollections.observableArrayList(daOproducto.obtenerTodos()));
         } catch (Exception e) {
@@ -89,23 +92,28 @@ public class ControladorPrincipal {
         }
     }
 
-    @FXML private void datosProducto(){
+    @FXML
+    private void datosProducto() {
         abrir("Datos_Producto", "Datos producto");
     }
 
-    @FXML private void datosCliente(){
+    @FXML
+    private void datosCliente() {
         abrir("Datos_Cliente", "Datos Cliente");
     }
 
-    @FXML private void verClientes(){
+    @FXML
+    private void verClientes() {
         abrir("Ver_Clientes", "Tabla Clientes");
     }
 
-    @FXML private void salir() {
+    @FXML
+    private void salir() {
         Platform.exit();
     }
 
-    @FXML private void eliminar(){
+    @FXML
+    private void eliminar() {
         System.out.println("comming soon");
         /*
         Producto Selection =  tbl_Datos.getSelectionModel().getSelectedItem();
@@ -125,55 +133,22 @@ public class ControladorPrincipal {
     }
 
     @FXML private void editar(){
-        System.out.println("comming soon");
-    }
-
-}
-/*
-public class ControladorVerClientes {
-    @FXML
-    private TextField txf_BusquedaRut;
-    @FXML
-    private TableView<Cliente> tbl_Clientes;
-    @FXML
-    private TableColumn col_Rut;
-    @FXML
-    private TableColumn col_Nombre;
-    @FXML
-    private TableColumn col_Telefono;
-    @FXML
-    private TableColumn col_idProducto;
-    @FXML
-    private Button btn_Editar;
-    @FXML
-    private Button btn_Eliminar;
-    @FXML
-    private Button btn_Recargar;
-    @FXML
-    private ComboBox cmb_VerTipo;
-    @FXML
-    private String Seleccion = null;
-    @FXML
-    private Label txt_Mensaje;
-    private final Conexion db = new Conexion();
-    private final ClienteJdbcDAO daOcliente = new ClienteJdbcDAO(db);
-
-    @FXML
-    private void editar(){
-        Cliente Seleccion = tbl_Clientes.getSelectionModel().getSelectedItem();
+        Producto Seleccion = tbl_Datos.getSelectionModel().getSelectedItem();
         if (Seleccion != null){
             try{
-                Window window = tbl_Clientes.getScene().getWindow();
-                ControladorCliente controlador = Ventana.abrir(window,"Datos_Cliente","Editar");
-                controlador.CargarDatos(Seleccion);
+                Window window = tbl_Datos.getScene().getWindow();
+                ControladorProducto controlador = Ventana.abrir(window,"Datos_Producto","Editar");
+                controlador.cargarDatos(Seleccion);
             }catch (IOException e){
                 e.printStackTrace();
             }
         }else {
-            txt_Mensaje.setText("Seleccione una fila para editar");
+            txt_mensaje.setText("Seleccione una fila para editar");
         }
     }
 
+}
+/*
     @FXML private void initialize() {
         col_Rut.setCellValueFactory(new PropertyValueFactory<>("rut"));
         col_Nombre.setCellValueFactory(new PropertyValueFactory<>("nombreCompleto"));
