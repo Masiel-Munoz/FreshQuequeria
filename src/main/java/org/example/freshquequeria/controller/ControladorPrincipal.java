@@ -23,6 +23,8 @@ import org.example.freshquequeria.utilities.Ventana;
 import java.io.IOException;
 import java.sql.SQLException;
 
+import static org.example.freshquequeria.utilities.Ventana.abrir;
+
 public class ControladorPrincipal {
     @FXML
     private TextField txtF_BusquedaPorCodigo;
@@ -62,6 +64,7 @@ public class ControladorPrincipal {
     private final Conexion db = new Conexion();
     private final ProductoJdbcDAO daOproducto = new ProductoJdbcDAO(db);
     private final ObservableList<Producto> listaProducto = FXCollections.observableArrayList();
+    private FilteredList<Producto> listaFiltrada;
 
     private void abrir(String archivo, String titulo) {
         try {
@@ -74,7 +77,8 @@ public class ControladorPrincipal {
 
     @FXML
     private void initialize() {
-        cmb_VerTipo.getItems().addAll("Brownie", "Cupcake", "Queque");
+        cmb_VerTipo.getItems().addAll("Todos", "Brownie", "Cupcake", "Queque");
+        cmb_VerTipo.setValue("Todos");
         col_Codigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
         col_Tipo.setCellValueFactory(new PropertyValueFactory<>("tipo"));
         col_Cliente.setCellValueFactory(cellData -> {
@@ -116,20 +120,9 @@ public class ControladorPrincipal {
             public void changed(ObservableValue<? extends Producto> o, Producto antes, Producto ahora) {
             }
         });
-
-        FilteredList<Producto> listaFiltrada = new FilteredList<>(listaProducto, c -> true);
-        txtF_BusquedaPorCodigo.textProperty().addListener((observable, oldValue, newValue) -> {
-            listaFiltrada.setPredicate(producto -> {
-                if (newValue == null || newValue.isBlank()) {
-                    return true;
-                }
-                if (producto.getCodigo() == null) {
-                    return false;
-                }
-                String filtro = newValue.trim().toUpperCase();
-                return producto.getCodigo().toUpperCase().contains(filtro);
-            });
-        });
+        listaFiltrada = new FilteredList<>(listaProducto, p -> true);
+        txtF_BusquedaPorCodigo.textProperty().addListener((observable, oldValue, newValue) -> verPorFiltro());
+        cmb_VerTipo.valueProperty().addListener((observable, oldValue, newValue)  -> verPorFiltro());
 
         SortedList<Producto> listaOrdenada = new SortedList<>(listaFiltrada);
         listaOrdenada.comparatorProperty().bind(tbl_Datos.comparatorProperty());
@@ -147,8 +140,26 @@ public class ControladorPrincipal {
         }
     }
 
+    private void verPorFiltro(){
+        String codigo = txtF_BusquedaPorCodigo.getText();
+        String tipo = cmb_VerTipo.getValue().toString();
+
+        listaFiltrada.setPredicate(producto -> {
+            boolean igualTipo = true;
+            boolean igualCodigo = true;
+            if (tipo != null && !tipo.equals("Todos")) {
+                igualTipo = tipo.equals(producto.getTipo());
+            }
+            if (codigo != null && !codigo.isBlank()) {
+                String resultado = producto.getCodigo();
+                igualCodigo = (resultado != null) && resultado.toUpperCase().contains(codigo.trim().toUpperCase());
+            }
+            return igualTipo && igualCodigo;
+        });
+    }
+
     @FXML
-    private void recargar(){
+    private void recargar() {
         listar();
     }
 
