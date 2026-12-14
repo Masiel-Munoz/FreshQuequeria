@@ -33,14 +33,14 @@
       <TextField fx:id="txtF_BusquedaPorCodigo" layoutX="30.0" layoutY="80.0" prefHeight="26.0" prefWidth="818.0" promptText="Buscar por código" />
       <TableView fx:id="tbl_Datos" layoutX="30.0" layoutY="106.0" prefHeight="266.0" prefWidth="818.0">
         <columns>
-          <TableColumn fx:id="col_Codigo" prefWidth="50.0" text="Código" />
-          <TableColumn fx:id="col_Tipo" prefWidth="69.0" text="Producto" />
-            <TableColumn fx:id="col_Cliente" prefWidth="301.0" text="Cliente (RUT)" />
-            <TableColumn fx:id="col_Delivery" minWidth="0.0" prefWidth="55.0" text="Delivery" />
-            <TableColumn fx:id="col_FechaEntrega" prefWidth="113.0" text="Fecha" />
-            <TableColumn fx:id="col_Valor" prefWidth="60.0" text="Hora" />
-            <TableColumn fx:id="col_Estado" prefWidth="78.0" text="Valor" />
-            <TableColumn fx:id="col_Estado1" prefWidth="91.0" text="Estado" />
+          <TableColumn fx:id="col_Codigo" prefWidth="66.0" text="Código" />
+          <TableColumn fx:id="col_Tipo" prefWidth="75.0" text="Producto" />
+            <TableColumn fx:id="col_Cliente" prefWidth="279.0" text="Cliente (RUT)" />
+            <TableColumn fx:id="col_Delivery" minWidth="0.0" prefWidth="65.0" text="Delivery" />
+            <TableColumn fx:id="col_Fecha" prefWidth="83.0" text="Fecha" />
+            <TableColumn fx:id="col_Hora" prefWidth="58.0" text="Hora" />
+            <TableColumn fx:id="col_Valor" prefWidth="82.0" text="Valor" />
+            <TableColumn fx:id="col_Estado" prefWidth="109.0" text="Estado" />
         </columns>
       </TableView>
       <Button fx:id="btn_Editar" layoutX="863.0" layoutY="80.0" mnemonicParsing="false" onAction="#editar" prefHeight="25.0" prefWidth="89.0" text="Editar" />
