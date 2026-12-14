@@ -76,7 +76,26 @@ public class ControladorPrincipal {
             Cliente c = cellData.getValue().getCliente();
             return new SimpleStringProperty(c.getNombreCompleto() + " (" + c.getRut() + ")");
         });
-        col_Delivery.setCellValueFactory(new PropertyValueFactory<>("delivery"));
+        col_Delivery.setCellValueFactory(cellData ->
+                new SimpleStringProperty(cellData.getValue().isDelivery() ? "✔" : "✖")//Pone el símbolo según isDelivery()
+        );
+        col_Delivery.setCellFactory(columna -> new javafx.scene.control.TableCell<Producto, String>() {
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setText(null);
+                    setStyle("");
+                } else {
+                    setText(item);
+                    if ("✔".equals(item)) {
+                        setStyle("-fx-text-fill: #2e7d32; -fx-font-weight: bold; -fx-alignment: CENTER;");
+                    } else {
+                        setStyle("-fx-text-fill: #d32f2f; -fx-font-weight: bold; -fx-alignment: CENTER;");
+                    }
+                }
+            }
+        });
         col_FechaEntrega.setCellValueFactory(new PropertyValueFactory<>("fecha"));
         col_Valor.setCellValueFactory(new PropertyValueFactory<>("valor"));
         col_Estado.setCellValueFactory(new PropertyValueFactory<>("estado"));
