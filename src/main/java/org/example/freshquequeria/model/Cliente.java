@@ -40,7 +40,7 @@ public class Cliente {
         if (cuerpo.length() == 8) {
             cuerpoFormateado = cuerpo.substring(0, 2) + "." + cuerpo.substring(2, 5) + "." + cuerpo.substring(5, 8);
         } else {
-            cuerpoFormateado = cuerpo.substring(0, 1) + "." + cuerpo.substring(1, 4) + ". " + cuerpo.substring(4, 7);
+            cuerpoFormateado = cuerpo.substring(0, 1) + "." + cuerpo.substring(1, 4) + "." + cuerpo.substring(4, 7);
         }
 
         this.rut = cuerpoFormateado + "-" + dv;
@@ -97,5 +97,10 @@ public class Cliente {
         }
 
         this.telefono = telefonoLimpio;
+    }
+
+    @Override
+    public String toString() {
+        return this.rut; // Displays e.g. "12.123.456-7"
     }
 }

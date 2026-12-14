@@ -14,6 +14,4 @@ public interface ProductoDAO {
     void actualizar(Producto producto) throws SQLException ;
 
     void eliminar(int id) throws SQLException;
-
-    Cliente buscarCliente(String rut) throws SQLException;
 }
