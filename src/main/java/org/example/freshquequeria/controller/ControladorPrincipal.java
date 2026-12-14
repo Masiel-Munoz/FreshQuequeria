@@ -5,6 +5,7 @@ import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -12,8 +13,10 @@ import javafx.scene.layout.AnchorPane;
 import javafx.stage.Window;
 import org.example.freshquequeria.config.Conexion;
 import org.example.freshquequeria.dao.ProductoJdbcDAO;
+import org.example.freshquequeria.model.Cliente;
 import org.example.freshquequeria.model.Producto;
 import org.example.freshquequeria.utilities.Ventana;
+
 
 import java.io.IOException;
 import java.sql.SQLException;
@@ -69,8 +72,30 @@ public class ControladorPrincipal {
         cmb_VerTipo.getItems().addAll("Brownie", "Cupcake", "Queque");
         col_Codigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
         col_Tipo.setCellValueFactory(new PropertyValueFactory<>("tipo"));
-        col_Cliente.setCellValueFactory(new PropertyValueFactory<>("cliente"));
-        col_Delivery.setCellValueFactory(new PropertyValueFactory<>("delivery"));
+        col_Cliente.setCellValueFactory(cellData -> {
+            Cliente c = cellData.getValue().getCliente();
+            return new SimpleStringProperty(c.getNombreCompleto() + " (" + c.getRut() + ")");
+        });
+        col_Delivery.setCellValueFactory(cellData ->
+                new SimpleStringProperty(cellData.getValue().isDelivery() ? "✔" : "✖")//Pone el símbolo según isDelivery()
+        );
+        col_Delivery.setCellFactory(columna -> new javafx.scene.control.TableCell<Producto, String>() {
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setText(null);
+                    setStyle("");
+                } else {
+                    setText(item);
+                    if ("✔".equals(item)) {
+                        setStyle("-fx-text-fill: #2e7d32; -fx-font-weight: bold; -fx-alignment: CENTER;");
+                    } else {
+                        setStyle("-fx-text-fill: #d32f2f; -fx-font-weight: bold; -fx-alignment: CENTER;");
+                    }
+                }
+            }
+        });
         col_FechaEntrega.setCellValueFactory(new PropertyValueFactory<>("fecha"));
         col_Valor.setCellValueFactory(new PropertyValueFactory<>("valor"));
         col_Estado.setCellValueFactory(new PropertyValueFactory<>("estado"));
