@@ -19,7 +19,6 @@ import org.example.freshquequeria.utilities.Ventana;
 
 
 import java.io.IOException;
-import java.sql.SQLException;
 
 public class ControladorPrincipal {
     @FXML
@@ -35,9 +34,11 @@ public class ControladorPrincipal {
     @FXML
     private TableColumn<Producto, String> col_Delivery;
     @FXML
-    private TableColumn<Producto, String> col_FechaEntrega;
+    private TableColumn<Producto, String> col_Fecha;
     @FXML
-    private TableColumn<Producto, Integer> col_Valor;
+    private TableColumn<Producto, String> col_Hora;
+    @FXML
+    private TableColumn<Producto, String> col_Valor;
     @FXML
     private TableColumn<Producto, String> col_Estado;
     @FXML
@@ -52,6 +53,7 @@ public class ControladorPrincipal {
     private Label txt_mensaje;
     @FXML
     private AnchorPane base;
+
     private int seleccion = 0;
 
     private final Conexion db = new Conexion();
@@ -77,7 +79,7 @@ public class ControladorPrincipal {
             return new SimpleStringProperty(c.getNombreCompleto() + " (" + c.getRut() + ")");
         });
         col_Delivery.setCellValueFactory(cellData ->
-                new SimpleStringProperty(cellData.getValue().isDelivery() ? "✔" : "✖")//Pone el símbolo según isDelivery()
+                new SimpleStringProperty(cellData.getValue().isDelivery() ? "✔" : "✖")//Pone símbolo según isDelivery()
         );
         col_Delivery.setCellFactory(columna -> new javafx.scene.control.TableCell<Producto, String>() {
             @Override
@@ -96,8 +98,16 @@ public class ControladorPrincipal {
                 }
             }
         });
-        col_FechaEntrega.setCellValueFactory(new PropertyValueFactory<>("fecha"));
-        col_Valor.setCellValueFactory(new PropertyValueFactory<>("valor"));
+        col_Fecha.setCellValueFactory(new PropertyValueFactory<>("fecha"));
+        col_Hora.setCellValueFactory(new PropertyValueFactory<>("hora"));
+
+        java.text.NumberFormat formatoCLP = java.text.NumberFormat.getCurrencyInstance(java.util.Locale.forLanguageTag("es-CL"));
+        col_Valor.setCellValueFactory(cellData -> {
+            long valor = cellData.getValue().getValor();
+            return new SimpleStringProperty(formatoCLP.format(valor));
+        });
+
+        col_Estado.setCellValueFactory(new PropertyValueFactory<>("estado"));
         col_Estado.setCellValueFactory(new PropertyValueFactory<>("estado"));
         tbl_Datos.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<Producto>() {
             @Override
