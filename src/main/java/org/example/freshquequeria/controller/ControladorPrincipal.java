@@ -6,6 +6,8 @@ import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.transformation.FilteredList;
+import javafx.collections.transformation.SortedList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -109,20 +111,37 @@ public class ControladorPrincipal {
         });
 
         col_Estado.setCellValueFactory(new PropertyValueFactory<>("estado"));
-        col_Estado.setCellValueFactory(new PropertyValueFactory<>("estado"));
         tbl_Datos.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<Producto>() {
             @Override
             public void changed(ObservableValue<? extends Producto> o, Producto antes, Producto ahora) {
             }
         });
+
+        FilteredList<Producto> listaFiltrada = new FilteredList<>(listaProducto, c -> true);
+        txtF_BusquedaPorCodigo.textProperty().addListener((observable, oldValue, newValue) -> {
+            listaFiltrada.setPredicate(producto -> {
+                if (newValue == null || newValue.isBlank()) {
+                    return true;
+                }
+                if (producto.getCodigo() == null) {
+                    return false;
+                }
+                String filtro = newValue.trim().toUpperCase();
+                return producto.getCodigo().toUpperCase().contains(filtro);
+            });
+        });
+
+        SortedList<Producto> listaOrdenada = new SortedList<>(listaFiltrada);
+        listaOrdenada.comparatorProperty().bind(tbl_Datos.comparatorProperty());
+        tbl_Datos.setItems(listaOrdenada);
+
         listar();
     }
 
     private void listar() {
         try {
-            tbl_Datos.setItems(FXCollections.observableArrayList(daOproducto.obtenerTodos()));
-            tbl_Datos.refresh();
-        } catch (Exception e) {
+            listaProducto.setAll(daOproducto.obtenerTodos());
+        } catch (SQLException e) {
             txt_mensaje.setText("Error al cargar productos");
             e.printStackTrace();
         }
