@@ -19,6 +19,7 @@ import org.example.freshquequeria.utilities.Ventana;
 
 
 import java.io.IOException;
+import java.sql.SQLException;
 
 public class ControladorPrincipal {
     @FXML
