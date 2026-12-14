@@ -65,7 +65,7 @@ public class ControladorPrincipal {
 
     @FXML private void initialize() {
         cmb_VerTipo.getItems().addAll("Brownie","Cupcake","Queque");
-        col_Codigo.setCellValueFactory(new PropertyValueFactory<>("id"));
+        col_Codigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
         col_Tipo.setCellValueFactory(new PropertyValueFactory<>("tipo"));
         col_Cliente.setCellValueFactory(new PropertyValueFactory<>("cliente"));
         col_Delivery.setCellValueFactory(new PropertyValueFactory<>("delivery"));
