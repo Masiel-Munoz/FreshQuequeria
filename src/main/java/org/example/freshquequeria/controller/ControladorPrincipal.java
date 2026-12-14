@@ -82,14 +82,19 @@ public class ControladorPrincipal {
         listar();
     }
 
-    @FXML
     private void listar() {
         try {
             tbl_Datos.setItems(FXCollections.observableArrayList(daOproducto.obtenerTodos()));
+            tbl_Datos.refresh();
         } catch (Exception e) {
             txt_mensaje.setText("Error al cargar productos");
             e.printStackTrace();
         }
+    }
+
+    @FXML
+    private void recargar(){
+        listar();
     }
 
     @FXML
@@ -114,22 +119,35 @@ public class ControladorPrincipal {
 
     @FXML
     private void eliminar() {
-        System.out.println("comming soon");
-        /*
-        Producto Selection =  tbl_Datos.getSelectionModel().getSelectedItem();
-        if (Selection == null){
-            txt_mensaje.setText("seleccione una fila");
+        Producto seleccion = tbl_Datos.getSelectionModel().getSelectedItem();
+        if (seleccion == null) {
+            txt_mensaje.setStyle("-fx-text-fill: #d32f2f;");
+            txt_mensaje.setText("Seleccione una fila para eliminar.");
             return;
         }
-        try {
-            ProductoJdbcDAO.eliminar(Selection.getCodigo());
-        } catch (SQLException e) {
-            txt_mensaje.setText("error al eliminar: " + e);
-            e.printStackTrace();
-        }
-        listar();
+        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmacion.setTitle("Confirmar eliminación");
+        confirmacion.setHeaderText(null);
+        confirmacion.setContentText("¿Eliminar al producto " + seleccion.getCodigo() + "?");
 
-         */
+        if (confirmacion.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
+            try {
+                boolean eliminado = daOproducto.eliminar(seleccion.getId());
+                if (eliminado) {
+                    listar();
+                    txt_mensaje.setStyle("-fx-text-fill: #2e7d32;");
+                    txt_mensaje.setText("Producto eliminado correctamente.");
+                } else {
+                    txt_mensaje.setStyle("-fx-text-fill: #d32f2f;");
+                    txt_mensaje.setText("No se encontró el producto para eliminar.");
+                }
+            } catch (SQLException e) {
+                txt_mensaje.setStyle("-fx-text-fill: #d32f2f;");
+                txt_mensaje.setText("Error al eliminar: "+ e);
+                e.printStackTrace();
+            }
+        }
+
     }
 
     @FXML private void editar(){
@@ -139,6 +157,7 @@ public class ControladorPrincipal {
                 Window window = tbl_Datos.getScene().getWindow();
                 ControladorProducto controlador = Ventana.abrir(window,"Datos_Producto","Editar");
                 controlador.cargarDatos(Seleccion);
+
             }catch (IOException e){
                 e.printStackTrace();
             }
@@ -149,21 +168,7 @@ public class ControladorPrincipal {
 
 }
 /*
-    @FXML private void initialize() {
-        col_Rut.setCellValueFactory(new PropertyValueFactory<>("rut"));
-        col_Nombre.setCellValueFactory(new PropertyValueFactory<>("nombreCompleto"));
-        col_Telefono.setCellValueFactory(new PropertyValueFactory<>("telefono"));
-        listar();
-    }
 
-    @FXML private void listar(){
-        try {
-            tbl_Clientes.setItems(FXCollections.observableArrayList(daOcliente.mostrar()));
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
-        txt_Mensaje.setText("");
-    }
 
     @FXML private void eliminar(){
         Cliente Selection =  tbl_Clientes.getSelectionModel().getSelectedItem();

@@ -117,14 +117,15 @@ public class ProductoJdbcDAO implements ProductoDAO {
     }
 
     @Override
-    public void eliminar(int id) throws SQLException {
+    public boolean eliminar(int id) throws SQLException {
         String sql = "DELETE FROM producto WHERE id = ?";
 
         try (Connection c = db.abrir();
              PreparedStatement p = c.prepareStatement(sql)) {
 
             p.setInt(1, id);
-            p.executeUpdate();
+            int i = p.executeUpdate();
+            return i > 0;
         }
     }
 
