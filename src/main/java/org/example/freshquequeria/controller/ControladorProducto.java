@@ -1,5 +1,6 @@
 package org.example.freshquequeria.controller;
 
+import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.Button;
@@ -8,12 +9,16 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Window;
+import org.example.freshquequeria.HelloApplication;
 import org.example.freshquequeria.config.Conexion;
+import org.example.freshquequeria.dao.ClienteJdbcDAO;
 import org.example.freshquequeria.dao.ProductoJdbcDAO;
 import org.example.freshquequeria.model.*;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
 import static org.example.freshquequeria.utilities.Ventana.abrir;
 
@@ -29,7 +34,7 @@ public class ControladorProducto {
     @FXML
     private TextField txf_HoraEntrega;
     @FXML
-    private TextField txf_RutCliente;
+    private ComboBox <Cliente> cmb_RutCliente;
     @FXML
     private VBox Vbx_Direccion;
     @FXML
@@ -45,7 +50,7 @@ public class ControladorProducto {
     @FXML
     private HBox Vbx_DatosQueque;
     @FXML
-    private TextField txf_Sabor;
+    private ComboBox<String> cmb_SaborQueque;
     @FXML
     private ComboBox<String> cmb_Complemento;
     @FXML
@@ -62,7 +67,7 @@ public class ControladorProducto {
     private Label txt_mensaje;
     private String seleccion = null;
     private final Conexion db = new Conexion();
-    private final ProductoJdbcDAO daOcliente = new ProductoJdbcDAO(db);
+    private final ClienteJdbcDAO daOcliente = new ClienteJdbcDAO(db);
     private final ProductoJdbcDAO daOproducto = new ProductoJdbcDAO(db);
 
     @FXML
@@ -75,12 +80,20 @@ public class ControladorProducto {
     public void initialize() {
         cmb_TipoHorneado.getItems().addAll("Brownie", "Cupcake", "Queque");
         cmb_Tipo.getItems().addAll("Chewie", "Fudgy", "Cakey");
+        cmb_SaborQueque.getItems().addAll("Vainilla","Chocolate","Naranja","Marmoleado");
         cmb_PorChoco.getItems().addAll(50,60,70,80);
         cmb_Complemento.getItems().addAll("Mostacilla", "Chips de chocolate", "Nueces");
         cmb_TipoHorneado.valueProperty().addListener((observable, anterior, nuevo) -> mostrarClase());
         chk_delivery.selectedProperty().addListener((observable, anterior, nuevo) -> mostrarDireccion());
         mostrarClase();
         mostrarDireccion();
+        cmb_RutCliente.setConverter(new javafx.util.StringConverter<Cliente>() {
+            @Override public String toString(Cliente cliente) {
+                return (cliente == null) ? "" : cliente.getRut();}
+            @Override public Cliente fromString(String string) {
+                return null;}
+        });
+        recargarClientes();
     }
 
     private void mostrarClase() {
@@ -94,6 +107,20 @@ public class ControladorProducto {
         Vbx_DatosQueque.setVisible(queque);
         Vbx_DatosQueque.setManaged(queque);
 
+    }
+
+    @FXML private void recargarClientes() {
+        try {
+            Cliente anterior=cmb_RutCliente.getValue();
+            cmb_RutCliente.setItems(FXCollections.observableArrayList(daOcliente.mostrar()));
+            if(anterior!=null)
+                for(Cliente c:cmb_RutCliente.getItems())
+                    if(c.getRut().equals(anterior.getRut()))
+                        cmb_RutCliente.setValue(c);
+        } catch(Exception e) {
+            txt_mensaje.setText("Error al cargar clientes");
+            e.printStackTrace();
+        }
     }
 
     private void mostrarDireccion() {
@@ -111,7 +138,7 @@ public class ControladorProducto {
         if (txf_Codigo.getText().isBlank() ||
         txf_HoraEntrega.getText().isBlank() ||
         dt_FechaEntrega.getValue()==null ||
-        txf_RutCliente.getText().isBlank()) {
+        cmb_RutCliente.getValue()==null) {
             txt_mensaje.setText("Complete los campos comunes");
             return null;
         }
@@ -134,22 +161,23 @@ public class ControladorProducto {
             return null;
         }
 
-        Cliente cliente;
-        try {
-            cliente = daOcliente.buscarCliente(txf_RutCliente.getText().trim());
-            if (cliente == null) {
-                txt_mensaje.setText("No existe un cliente registrado con ese RUT");
-                return null;
-            }
-        } catch (SQLException e) {
-            txt_mensaje.setText("Error al buscar el cliente en la base de datos");
-            e.printStackTrace();
+        Cliente cliente = cmb_RutCliente.getValue();
+        if (cliente == null) {
+            txt_mensaje.setText("Debe seleccionar un cliente de la lista");
             return null;
         }
 
-        String fecha = dt_FechaEntrega.getValue().toString();
+        LocalDate fechaOrden = dt_FechaEntrega.getValue();
+        LocalDate hoy = LocalDate.now();
+        if (fechaOrden.isBefore(hoy.plusDays(2)) || fechaOrden.isAfter(hoy.plusDays(30))){
+            txt_mensaje.setText("la fecha debe ser entre 2 y 30 dias desde hoy");
+            return null;
+        }
+
+        String fecha = fechaOrden.format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+
         int unidades = 1;
-        String estado = "Pendiente";
+        String estado = "Pedido recibido";
 
         if (cmb_TipoHorneado.getValue().equals("Brownie")){
             if (cmb_Tipo.getValue()==null ||
@@ -182,6 +210,7 @@ public class ControladorProducto {
         if (cmb_TipoHorneado.getValue().equals("Cupcake")){
             String saborCupcake = chk_Sabor.isSelected() ? "Vainilla" : "Chocolate";
             String relleno = chk_relleno.isSelected() ? "Con relleno" : "Sin relleno";
+            unidades = 6;
             return new Cupcake(
                     id,
                     cliente,
@@ -198,7 +227,7 @@ public class ControladorProducto {
         }
         if (cmb_TipoHorneado.getValue().equals("Queque")){
             if (cmb_Complemento.getValue()==null ||
-                txf_Sabor.getText().trim().isEmpty()){
+                    cmb_SaborQueque.getValue()==null){
                     txt_mensaje.setText("complete los campos de Queque");
                     return null;
                 }
@@ -212,24 +241,24 @@ public class ControladorProducto {
                     txf_HoraEntrega.getText(),
                     estado,
                     cmb_Complemento.getValue(),
-                    txf_Sabor.getText()
+                    cmb_SaborQueque.getValue()
                         );
         }
         return null;
     }
 
     @FXML private void Guardar() {
+        Producto producto = crearProducto();
         if (crearProducto() == null) {
             txt_mensaje.setStyle("-fx-text-fill: #d32f2f;");
             txt_mensaje.setText("Error al guardar: Complete los datos.");
             return;
         }
         try {
-            Producto producto = crearProducto();
             daOproducto.insertar(producto);
             txt_mensaje.setStyle("-fx-text-fill: #2e7d32;");
             txt_mensaje.setText("Producto guardado.");
-        } catch (Exception e) {
+        } catch (IllegalArgumentException | SQLException e) {
             txt_mensaje.setStyle("-fx-text-fill: #d32f2f;");
             txt_mensaje.setText("Error al guardar: " + e.getMessage());
             e.printStackTrace();
