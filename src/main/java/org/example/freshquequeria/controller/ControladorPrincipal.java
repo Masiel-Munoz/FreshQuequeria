@@ -4,10 +4,12 @@ import javafx.application.Platform;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.AnchorPane;
+import org.example.freshquequeria.config.Conexion;
 import org.example.freshquequeria.dao.ProductoJdbcDAO;
 import org.example.freshquequeria.model.Producto;
 import org.example.freshquequeria.utilities.Ventana;
@@ -48,6 +50,10 @@ public class ControladorPrincipal {
     private AnchorPane base;
     private int seleccion = 0;
 
+    private final Conexion db = new Conexion();
+    private final ProductoJdbcDAO daOproducto = new ProductoJdbcDAO(db);
+    private final ObservableList<Producto> listaProducto = FXCollections.observableArrayList();
+
     private void abrir(String archivo, String titulo) {
         try {
             Ventana.abrir(base.getScene().getWindow(), archivo, titulo);
@@ -57,14 +63,13 @@ public class ControladorPrincipal {
     }
 
 
-    @FXML
-    private void initialize() {
+    @FXML private void initialize() {
         cmb_VerTipo.getItems().addAll("Brownie","Cupcake","Queque");
-        col_Codigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
+        col_Codigo.setCellValueFactory(new PropertyValueFactory<>("id"));
         col_Tipo.setCellValueFactory(new PropertyValueFactory<>("tipo"));
         col_Cliente.setCellValueFactory(new PropertyValueFactory<>("cliente"));
         col_Delivery.setCellValueFactory(new PropertyValueFactory<>("delivery"));
-        col_FechaEntrega.setCellValueFactory(new PropertyValueFactory<>("fecha de entrega"));
+        col_FechaEntrega.setCellValueFactory(new PropertyValueFactory<>("fecha"));
         col_Valor.setCellValueFactory(new PropertyValueFactory<>("valor"));
         col_Estado.setCellValueFactory(new PropertyValueFactory<>("estado"));
         tbl_Datos.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<Producto>() {
@@ -77,9 +82,10 @@ public class ControladorPrincipal {
 
     @FXML private void listar() {
         try {
-            tbl_Datos.setItems(FXCollections.observableArrayList());
+            tbl_Datos.setItems(FXCollections.observableArrayList(daOproducto.obtenerTodos()));
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            txt_mensaje.setText("Error al cargar productos");
+            e.printStackTrace();
         }
     }
 

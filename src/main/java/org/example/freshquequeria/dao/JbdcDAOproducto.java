@@ -10,7 +10,9 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class JbdcDAOproducto implements DAOproducto {
+public class JbdcDAOproducto {
+}
+  /*
     private final Conexion db;
 
     public JbdcDAOproducto(Conexion db) {
