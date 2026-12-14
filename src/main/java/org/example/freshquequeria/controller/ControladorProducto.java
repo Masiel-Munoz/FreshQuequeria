@@ -354,6 +354,7 @@ public class ControladorProducto {
                 txt_mensaje.setText("Complete los campos de Queque.");
                 return null;
             }
+            String complemento = cmb_Complemento.getValue().equals("Ninguno") ? null : cmb_Complemento.getValue();
             return new Queque(
                     id,
                     cliente,
@@ -363,7 +364,7 @@ public class ControladorProducto {
                     fecha,
                     txf_HoraEntrega.getText().trim(),
                     estado,
-                    cmb_Complemento.getValue(),
+                    complemento,
                     cmb_SaborQueque.getValue()
             );
         }
