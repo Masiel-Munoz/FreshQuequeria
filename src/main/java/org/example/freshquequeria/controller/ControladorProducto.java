@@ -56,8 +56,6 @@ public class ControladorProducto {
     @FXML
     private ComboBox<String> cmb_sabor;
     @FXML
-    private CheckBox chk_relleno;
-    @FXML
     private ComboBox<String> cmb_relleno;
     @FXML
     private CheckBox chk_decorado;
@@ -100,16 +98,8 @@ public class ControladorProducto {
         cmb_sabor.getItems().addAll("Vainilla", "Chocolate");
         cmb_sabor.setValue("Vainilla");
 
-        cmb_relleno.getItems().addAll("Manjar", "Crema pastelera", "Mermelada", "Nutella");
-        cmb_relleno.setDisable(true);
-        chk_relleno.selectedProperty().addListener((obs, ant, marcado) -> {
-            cmb_relleno.setDisable(!marcado);
-            if (!marcado) {
-                cmb_relleno.setValue(null);
-            } else if (cmb_relleno.getValue() == null) {
-                cmb_relleno.setValue("Manjar");
-            }
-        });
+        cmb_relleno.getItems().addAll("Ninguno", "Manjar", "Crema pastelera", "Mermelada", "Nutella");
+        cmb_relleno.setValue("Ninguno");
 
         // Listener único cuando cambia el producto seleccionado
         cmb_TipoHorneado.valueProperty().addListener((observable, anterior, nuevo) -> {
@@ -143,16 +133,12 @@ public class ControladorProducto {
         txf_Codigo.setFocusTraversable(false);
         Platform.runLater(() -> cmb_RutCliente.requestFocus());
 
-        cmb_estado.getItems().addAll("Pedido recibido", "En preparación", "Esperando retiro", "En camino", "Retirado", "Entregado");
-        cmb_estado.setValue("Pedido recibido");
-
         // Al abrir la ventana por primera vez, carga las opciones según cómo parta chk_delivery
         actualizarOpcionesEstado();
 
-// Cada vez que se marque o desmarque Delivery, actualiza la lista al instante
+        // Cada vez que se marque o desmarque Delivery, actualiza la lista al instante
         chk_delivery.selectedProperty().addListener((obs, antes, ahora) -> {
             actualizarOpcionesEstado();
-
         });
     }
 
@@ -183,11 +169,9 @@ public class ControladorProducto {
     }
 
     private void actualizarOpcionesEstado() {
-        // 1. Guardamos qué estado estaba seleccionado antes de cambiar la lista
         String estadoAnterior = cmb_estado.getValue();
         boolean esDelivery = chk_delivery.isSelected();
 
-        // 2. Cargamos solo las opciones permitidas según el check
         cmb_estado.getItems().clear();
         if (esDelivery) {
             cmb_estado.getItems().addAll(
@@ -205,8 +189,6 @@ public class ControladorProducto {
             );
         }
 
-        // 3. Si el estado anterior sigue siendo válido en la nueva lista (ej. "En preparación"), lo mantenemos.
-        //    Si no era válido (ej. estaba en "En camino" y quitaron delivery), vuelve seguro a "Pedido recibido".
         if (estadoAnterior != null && cmb_estado.getItems().contains(estadoAnterior)) {
             cmb_estado.setValue(estadoAnterior);
         } else {
@@ -254,9 +236,10 @@ public class ControladorProducto {
             cmb_Tipo.setValue(b.getTexturaBrownie());
         } else if (producto instanceof Cupcake c) {
             cmb_sabor.setValue(c.getSaborCupcake());
-            boolean tieneRelleno = c.getRellenoCupcake() != null && !c.getRellenoCupcake().equalsIgnoreCase("Ninguno");
-            chk_relleno.setSelected(tieneRelleno);
-            cmb_relleno.setValue(tieneRelleno ? c.getRellenoCupcake() : null);
+            String rellenoActual = (c.getRellenoCupcake() == null || c.getRellenoCupcake().isBlank())
+                    ? "Ninguno"
+                    : c.getRellenoCupcake();
+            cmb_relleno.setValue(rellenoActual);
             chk_decorado.setSelected(c.isDecoradoCremaCupcake());
         } else if (producto instanceof Queque q) {
             cmb_Complemento.setValue(q.getComplementoQueque());
@@ -338,6 +321,7 @@ public class ControladorProducto {
 
         String fecha = fechaOrden.format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
         String estado = cmb_estado.getValue();
+
         try {
             spn_unidades.commitValue();
         } catch (Exception e) {
@@ -366,15 +350,10 @@ public class ControladorProducto {
         }
 
         if (cmb_TipoHorneado.getValue().equals("Cupcake")) {
-            if (cmb_sabor.getValue() == null) {
-                txt_mensaje.setText("Seleccione el sabor del Cupcake.");
+            if (cmb_sabor.getValue() == null || cmb_relleno.getValue() == null) {
+                txt_mensaje.setText("Complete los campos de Cupcake.");
                 return null;
             }
-            if (chk_relleno.isSelected() && cmb_relleno.getValue() == null) {
-                txt_mensaje.setText("Seleccione el tipo de relleno.");
-                return null;
-            }
-            String relleno = chk_relleno.isSelected() ? cmb_relleno.getValue() : "Ninguno";
             return new Cupcake(
                     id,
                     cliente,
@@ -385,7 +364,7 @@ public class ControladorProducto {
                     txf_HoraEntrega.getText().trim(),
                     estado,
                     cmb_sabor.getValue(),
-                    relleno,
+                    cmb_relleno.getValue(),
                     chk_decorado.isSelected()
             );
         }
@@ -418,6 +397,22 @@ public class ControladorProducto {
         try {
             Producto producto = crearProducto();
             if (producto == null) {
+                if (productoActual == null) {
+                    if (daOproducto.existePedidoDuplicado(producto)) {
+                        txt_mensaje.setStyle("-fx-text-fill: #d32f2f;");
+                        txt_mensaje.setText("Ya existe un pedido idéntico para este cliente en esa fecha y hora.");
+                        return;
+                    }
+
+                    daOproducto.insertar(producto);
+                    this.productoActual = producto; //Evita crear pedidos iguales si se vuelve a guardar.
+                    txt_mensaje.setStyle("-fx-text-fill: #2e7d32;");
+                    txt_mensaje.setText("Pedido guardado con código " + producto.getCodigo() + ".");
+                } else {
+                    daOproducto.actualizar(producto);
+                    txt_mensaje.setStyle("-fx-text-fill: #2e7d32;");
+                    txt_mensaje.setText("Pedido " + producto.getCodigo() + " actualizado.");
+                }
                 return;
             }
 

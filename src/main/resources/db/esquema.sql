@@ -22,9 +22,9 @@ CREATE TABLE IF NOT EXISTS producto (
     --Cupcake.
     sabor_cupcake TEXT CHECK (sabor_cupcake IS NULL OR sabor_cupcake IN ('Vainilla', 'Chocolate')),
     decorado_crema_cupcake INTEGER CHECK (decorado_crema_cupcake IS NULL OR decorado_crema_cupcake IN (0, 1)),
-    relleno_cupcake TEXT CHECK (relleno_cupcake IS NULL OR relleno_cupcake IN ('Manjar', 'Chocolate', 'Crema pastelera')),
+    relleno_cupcake TEXT CHECK (relleno_cupcake IS NULL OR relleno_cupcake IN ('Chocolate', 'Crema pastelera', 'Manjar', 'Nutella', 'Mermelada')),
     --Queque.
-    complemento_queque TEXT CHECK (complemento_queque IS NULL OR complemento_queque IN ('Nueces', 'Chip de chocolate', 'Mostacilla')),
-    sabor_queque TEXT CHECK (complemento_queque IS NULL OR complemento_queque IN ('Vainilla','Chocolate','Naranja','Marmoleado')),
+    complemento_queque TEXT CHECK (complemento_queque IS NULL OR complemento_queque IN ('Nueces', 'Chips de chocolate', 'Mostacilla')),
+    sabor_queque TEXT CHECK (sabor_queque IS NULL OR sabor_queque IN ('Vainilla', 'Chocolate', 'Naranja', 'Marmoleado')),
     FOREIGN KEY (cliente_rut) REFERENCES cliente(rut)
 );

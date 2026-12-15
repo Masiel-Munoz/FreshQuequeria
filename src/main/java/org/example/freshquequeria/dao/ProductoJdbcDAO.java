@@ -87,12 +87,17 @@ public class ProductoJdbcDAO implements ProductoDAO {
                 complemento_queque,Sabor_queque)
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """;
-
         try (Connection c = db.abrir();
-             PreparedStatement p = c.prepareStatement(sql)) {
+             PreparedStatement p = c.prepareStatement(sql, java.sql.Statement.RETURN_GENERATED_KEYS)) {
 
             cargar(p, producto);
             p.executeUpdate();
+
+            try (ResultSet llaves = p.getGeneratedKeys()) {
+                if (llaves.next()) {
+                    producto.setId(llaves.getInt(1));
+                }
+            }
         }
     }
 
@@ -187,5 +192,29 @@ public class ProductoJdbcDAO implements ProductoDAO {
             }
         }
         return 1;
+    }
+
+    @Override
+    public boolean existePedidoDuplicado(Producto p) throws SQLException {
+        String sql = """
+            SELECT COUNT(*) FROM producto
+            WHERE cliente_rut = ?
+              AND tipo_producto = ?
+              AND fecha = ?
+              AND hora = ?
+              AND unidades = ?
+            """;
+        try (Connection c = db.abrir();
+             PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setString(1, p.getCliente().getRut());
+            ps.setString(2, p.getTipo());
+            ps.setString(3, p.getFecha());
+            ps.setString(4, p.getHora());
+            ps.setInt(5, p.getUnidades());
+
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() && rs.getInt(1) > 0;
+            }
+        }
     }
 }

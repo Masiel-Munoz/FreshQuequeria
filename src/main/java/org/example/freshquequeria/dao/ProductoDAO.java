@@ -15,4 +15,6 @@ public interface ProductoDAO {
     boolean eliminar(int id) throws SQLException;
 
     int obtenerSiguienteId() throws SQLException;
+
+    boolean existePedidoDuplicado(Producto p) throws SQLException;
 }
