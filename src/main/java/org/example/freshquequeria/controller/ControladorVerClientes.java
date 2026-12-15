@@ -52,13 +52,16 @@ public class ControladorVerClientes {
         if (clienteSeleccionado != null) {
             try {
                 Window window = tbl_Clientes.getScene().getWindow();
-                ControladorCliente controlador = Ventana.abrir(window, "Datos_Cliente", "Editar", this::listar);
-                controlador.CargarDatos(clienteSeleccionado);
+                Ventana.<ControladorCliente>abrir(
+                        window,
+                        "Datos_Cliente",
+                        "Editar",
+                        controlador -> controlador.CargarDatos(clienteSeleccionado),
+                        this::listar
+                );
             } catch (IOException e) {
                 e.printStackTrace();
             }
-        } else {
-            txt_Mensaje.setText("Seleccione una fila para editar.");
         }
     }
 

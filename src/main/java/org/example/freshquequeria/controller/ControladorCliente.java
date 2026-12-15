@@ -30,12 +30,16 @@ public class ControladorCliente {
     }
 
     public void CargarDatos(Cliente cliente) {
+        if (cliente == null) return;
+
         seleccion = cliente.getRut();
         txf_Rut.setText(cliente.getRut() != null ? cliente.getRut() : "");
         txf_Rut.setDisable(true);
         txf_Nombre.setText(cliente.getNombreCompleto() != null ? cliente.getNombreCompleto() : "");
         txf_Telefono.setText(cliente.getTelefono() != null ? cliente.getTelefono() : "");
-        txt_mensaje.setText("");
+        if (txt_mensaje != null) {
+            txt_mensaje.setText("");
+        }
     }
 
     @FXML private void Guardar() {
