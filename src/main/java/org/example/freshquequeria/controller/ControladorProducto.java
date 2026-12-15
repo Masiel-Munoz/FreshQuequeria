@@ -94,7 +94,7 @@ public class ControladorProducto {
         cmb_SaborQueque.getItems().addAll("Vainilla", "Chocolate", "Naranja", "Marmoleado");
         cmb_SaborQueque.setValue("Vainilla");
 
-        cmb_Complemento.getItems().addAll("Ninguno", "Mostacilla", "Chips de chocolate", "Nueces");
+        cmb_Complemento.getItems().addAll("Ninguno", "Nueces", "Chips de chocolate", "Mostacilla");
         cmb_Complemento.setValue("Ninguno");
 
         cmb_sabor.getItems().addAll("Vainilla", "Chocolate");
