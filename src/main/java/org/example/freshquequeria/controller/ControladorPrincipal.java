@@ -117,6 +117,7 @@ public class ControladorPrincipal {
             public void changed(ObservableValue<? extends Producto> o, Producto antes, Producto ahora) {
             }
         });
+
         listaFiltrada = new FilteredList<>(listaProducto, p -> true);
         txtF_BusquedaPorCodigo.textProperty().addListener((observable, oldValue, newValue) -> verPorFiltro());
         cmb_VerTipo.valueProperty().addListener((observable, oldValue, newValue)  -> verPorFiltro());
@@ -125,18 +126,17 @@ public class ControladorPrincipal {
         listaOrdenada.comparatorProperty().bind(tbl_Datos.comparatorProperty());
         tbl_Datos.setItems(listaOrdenada);
 
-        List<Producto> filas= daOproducto.obtenerTodos();
-        tbl_Datos.setItems(FXCollections.observableArrayList(filas)); txt_Productos.setText("Productos: " + filas.size());
-
         listar();
     }
 
     private void listar() {
         try {
             listaProducto.setAll(daOproducto.obtenerTodos());
+
             List<Producto> filas= daOproducto.obtenerTodos();
-            tbl_Datos.setItems(FXCollections.observableArrayList(filas)); txt_Productos.setText("Productos: " + filas.size());
-        } catch (SQLException e) {
+            txt_Productos.setText("Productos: " + filas.size());
+
+            } catch (SQLException e) {
             txt_mensaje.setText("Error al cargar productos");
             e.printStackTrace();
         }
