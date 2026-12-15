@@ -177,7 +177,11 @@ public class ProductoJdbcDAO implements ProductoDAO {
             } else {
                 p.setString(15, qq.getComplementoQueque());
             }
-            p.setString(16, qq.getSaborQueque());
+            if (qq.getSaborQueque() == null || qq.getSaborQueque().equals("Ninguno")) {
+                p.setNull(16, java.sql.Types.VARCHAR);
+            } else {
+                p.setString(16, qq.getSaborQueque().trim());
+            };
         }
     }
 
