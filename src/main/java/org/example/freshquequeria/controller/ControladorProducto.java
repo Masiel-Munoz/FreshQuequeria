@@ -15,6 +15,7 @@ import java.io.IOException;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.List;
 
 import static org.example.freshquequeria.utilities.Ventana.abrir;
 
@@ -72,7 +73,20 @@ public class ControladorProducto {
     @FXML
     private void crearCliente() throws IOException {
         Window owner = btn_CrearCliente.getScene().getWindow();
-        abrir(owner, "Datos_Cliente", "Datos Cliente");
+
+        List<String> rutsAnteriores = cmb_RutCliente.getItems().stream()
+                .map(Cliente::getRut)
+                .toList();
+
+        abrir(owner, "Datos_Cliente", "Datos Cliente", () -> {
+            recargarClientes();
+            for (Cliente c : cmb_RutCliente.getItems()) {
+                if (!rutsAnteriores.contains(c.getRut())) {
+                    cmb_RutCliente.setValue(c);
+                    break;
+                }
+            }
+        });
     }
 
     @FXML
@@ -116,7 +130,7 @@ public class ControladorProducto {
         cmb_RutCliente.setConverter(new javafx.util.StringConverter<Cliente>() {
             @Override
             public String toString(Cliente cliente) {
-                return (cliente == null) ? "" : cliente.getRut();
+                return (cliente == null) ? "" : cliente.getNombreCompleto() + " (" + cliente.getRut() + ")";
             }
 
             @Override

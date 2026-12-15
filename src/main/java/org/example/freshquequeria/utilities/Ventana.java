@@ -34,7 +34,7 @@ public final class Ventana {
             stage.setOnHidden(event -> alCerrar.run());
         }
 
-        stage.show();
+        stage.showAndWait();
         return loader.getController();
     }
 }
