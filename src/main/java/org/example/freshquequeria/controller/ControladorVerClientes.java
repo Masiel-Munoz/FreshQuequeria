@@ -8,6 +8,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Window;
+import org.example.freshquequeria.HelloApplication;
 import org.example.freshquequeria.config.Conexion;
 import org.example.freshquequeria.dao.ClienteJdbcDAO;
 import org.example.freshquequeria.model.Cliente;
@@ -15,6 +16,7 @@ import org.example.freshquequeria.utilities.Ventana;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.List;
 
 public class ControladorVerClientes {
     @FXML
@@ -37,6 +39,8 @@ public class ControladorVerClientes {
     private ComboBox cmb_VerTipo;
     @FXML
     private Label txt_Mensaje;
+    @FXML
+    private Label txt_Clientes;
 
     private final Conexion db = new Conexion();
     private final ClienteJdbcDAO daOcliente = new ClienteJdbcDAO(db);
@@ -59,7 +63,7 @@ public class ControladorVerClientes {
     }
 
     @FXML
-    private void initialize() {
+    private void initialize() throws SQLException {
         col_Rut.setCellValueFactory(new PropertyValueFactory<>("rut"));
         col_Nombre.setCellValueFactory(new PropertyValueFactory<>("nombreCompleto"));
         col_Telefono.setCellValueFactory(new PropertyValueFactory<>("telefono"));
@@ -81,6 +85,11 @@ public class ControladorVerClientes {
         tbl_Clientes.setItems(listaOrdenada);
 
         listar();
+
+
+        List<Cliente> filas= daOcliente.mostrar();
+        tbl_Clientes.setItems(FXCollections.observableArrayList(filas)); txt_Clientes.setText("Clientes: " + filas.size());
+
     }
 
     @FXML

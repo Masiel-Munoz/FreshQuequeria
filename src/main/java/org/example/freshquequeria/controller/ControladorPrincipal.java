@@ -22,6 +22,7 @@ import org.example.freshquequeria.utilities.Ventana;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.List;
 
 import static org.example.freshquequeria.utilities.Ventana.abrir;
 
@@ -47,15 +48,11 @@ public class ControladorPrincipal {
     @FXML
     private TableColumn<Producto, String> col_Estado;
     @FXML
-    private Button btn_Editar;
-    @FXML
-    private Button btn_Eliminar;
-    @FXML
-    private Button btn_Recargar;
-    @FXML
     private ComboBox cmb_VerTipo;
     @FXML
     private Label txt_mensaje;
+    @FXML
+    private Label txt_Productos;
     @FXML
     private AnchorPane base;
 
@@ -76,7 +73,7 @@ public class ControladorPrincipal {
 
 
     @FXML
-    private void initialize() {
+    private void initialize() throws SQLException {
         cmb_VerTipo.getItems().addAll("Todos", "Brownie", "Cupcake", "Queque");
         cmb_VerTipo.setValue("Todos");
         col_Codigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
@@ -128,12 +125,17 @@ public class ControladorPrincipal {
         listaOrdenada.comparatorProperty().bind(tbl_Datos.comparatorProperty());
         tbl_Datos.setItems(listaOrdenada);
 
+        List<Producto> filas= daOproducto.obtenerTodos();
+        tbl_Datos.setItems(FXCollections.observableArrayList(filas)); txt_Productos.setText("Productos: " + filas.size());
+
         listar();
     }
 
     private void listar() {
         try {
             listaProducto.setAll(daOproducto.obtenerTodos());
+            List<Producto> filas= daOproducto.obtenerTodos();
+            tbl_Datos.setItems(FXCollections.observableArrayList(filas)); txt_Productos.setText("Productos: " + filas.size());
         } catch (SQLException e) {
             txt_mensaje.setText("Error al cargar productos");
             e.printStackTrace();
@@ -233,24 +235,4 @@ public class ControladorPrincipal {
     }
 
 }
-/*
-
-
-    @FXML private void eliminar(){
-        Cliente Selection =  tbl_Clientes.getSelectionModel().getSelectedItem();
-        if (Selection == null){
-            txt_Mensaje.setText("seleccione una fila");
-            return;
-        }
-        try {
-            daOcliente.eliminar(Selection.getRut());
-        } catch (SQLException e) {
-            txt_Mensaje.setText("error al eliminar: " + e);
-            e.printStackTrace();
-        }
-        listar();
-    }
-
-}
- */
 

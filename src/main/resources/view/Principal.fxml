@@ -53,5 +53,6 @@
          </font>
       </Label>
       <Label fx:id="txt_mensaje" layoutX="15.0" layoutY="382.0" prefHeight="18.0" prefWidth="818.0" />
+      <Label fx:id="txt_Productos" layoutX="847.0" layoutY="230.0" prefHeight="18.0" prefWidth="90.0" />
    </children>
 </AnchorPane>
