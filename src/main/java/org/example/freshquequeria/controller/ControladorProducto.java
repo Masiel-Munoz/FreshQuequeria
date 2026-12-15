@@ -397,30 +397,20 @@ public class ControladorProducto {
         try {
             Producto producto = crearProducto();
             if (producto == null) {
-                if (productoActual == null) {
-                    if (daOproducto.existePedidoDuplicado(producto)) {
-                        txt_mensaje.setStyle("-fx-text-fill: #d32f2f;");
-                        txt_mensaje.setText("Ya existe un pedido idéntico para este cliente en esa fecha y hora.");
-                        return;
-                    }
-
-                    daOproducto.insertar(producto);
-                    this.productoActual = producto; //Evita crear pedidos iguales si se vuelve a guardar.
-                    txt_mensaje.setStyle("-fx-text-fill: #2e7d32;");
-                    txt_mensaje.setText("Pedido guardado con código " + producto.getCodigo() + ".");
-                } else {
-                    daOproducto.actualizar(producto);
-                    txt_mensaje.setStyle("-fx-text-fill: #2e7d32;");
-                    txt_mensaje.setText("Pedido " + producto.getCodigo() + " actualizado.");
-                }
                 return;
             }
 
             if (productoActual == null) {
+                if (daOproducto.existePedidoDuplicado(producto)) {
+                    txt_mensaje.setStyle("-fx-text-fill: #d32f2f;");
+                    txt_mensaje.setText("Ya existe un pedido idéntico para este cliente en esa fecha y hora.");
+                    return;
+                }
+
                 daOproducto.insertar(producto);
+                this.productoActual = producto;
                 txt_mensaje.setStyle("-fx-text-fill: #2e7d32;");
                 txt_mensaje.setText("Pedido guardado con código " + producto.getCodigo() + ".");
-                actualizarCodigo();
             } else {
                 daOproducto.actualizar(producto);
                 txt_mensaje.setStyle("-fx-text-fill: #2e7d32;");
