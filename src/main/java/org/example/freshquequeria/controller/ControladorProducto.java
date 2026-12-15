@@ -122,7 +122,10 @@ public class ControladorProducto {
             actualizarRangoUnidades();
         });
 
-        chk_delivery.selectedProperty().addListener((observable, anterior, nuevo) -> mostrarDireccion());
+        chk_delivery.selectedProperty().addListener((observable, anterior, nuevo) -> {
+            mostrarDireccion();
+            actualizarOpcionesEstado();
+        });
 
         mostrarClase();
         mostrarDireccion();
@@ -147,13 +150,7 @@ public class ControladorProducto {
         txf_Codigo.setFocusTraversable(false);
         Platform.runLater(() -> cmb_RutCliente.requestFocus());
 
-        // Al abrir la ventana por primera vez, carga las opciones según cómo parta chk_delivery
         actualizarOpcionesEstado();
-
-        // Cada vez que se marque o desmarque Delivery, actualiza la lista al instante
-        chk_delivery.selectedProperty().addListener((obs, antes, ahora) -> {
-            actualizarOpcionesEstado();
-        });
     }
 
     private void actualizarCodigo() {
@@ -228,6 +225,7 @@ public class ControladorProducto {
         actualizarCodigo();
 
         chk_delivery.setSelected(producto.isDelivery());
+        actualizarOpcionesEstado();
         cmb_estado.setValue(producto.getEstado());
         txf_Direccion.setText(producto.isDelivery() ? producto.getUbicacion() : "");
         txf_HoraEntrega.setText(producto.getHora());
@@ -256,7 +254,7 @@ public class ControladorProducto {
             cmb_relleno.setValue(rellenoActual);
             chk_decorado.setSelected(c.isDecoradoCremaCupcake());
         } else if (producto instanceof Queque q) {
-            cmb_Complemento.setValue(q.getComplementoQueque());
+            cmb_Complemento.setValue(q.getComplementoQueque() == null ? "Ninguno" : q.getComplementoQueque());
             cmb_SaborQueque.setValue(q.getSaborQueque());
         }
 
@@ -308,10 +306,18 @@ public class ControladorProducto {
             return null;
         }
 
-        if (txf_HoraEntrega.getText().isBlank() ||
-                dt_FechaEntrega.getValue() == null ||
-                cmb_RutCliente.getValue() == null) {
-            txt_mensaje.setText("Complete fecha, hora y cliente.");
+        if (cmb_RutCliente.getValue() == null) {
+            txt_mensaje.setText("Seleccione un cliente asociado.");
+            return null;
+        }
+
+        if (dt_FechaEntrega.getValue() == null) {
+            txt_mensaje.setText("Seleccione la fecha de entrega.");
+            return null;
+        }
+
+        if (txf_HoraEntrega.getText() == null || txf_HoraEntrega.getText().isBlank()) {
+            txt_mensaje.setText("Ingrese la hora de entrega.");
             return null;
         }
 
