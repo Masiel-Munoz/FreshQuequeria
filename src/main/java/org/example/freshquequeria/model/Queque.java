@@ -7,7 +7,6 @@ public class Queque extends Producto {
     private static final long RECARGO_NUECES = 1500L;
 
     private String complementoQueque;
-    //cuarentena
     private String saborQueque;
 
     public Queque(int id, Cliente cliente, int unidades, boolean delivery, String ubicacion, String fecha, String hora, String estado,

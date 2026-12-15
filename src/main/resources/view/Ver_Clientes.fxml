@@ -14,10 +14,9 @@
       <TextField fx:id="txf_BusquedaRut" layoutX="14.0" layoutY="40.0" prefHeight="26.0" prefWidth="587.0" promptText="Buscar por RUT" />
       <TableView fx:id="tbl_Clientes" layoutX="14.0" layoutY="66.0" prefHeight="287.0" prefWidth="587.0">
         <columns>
-          <TableColumn fx:id="col_Rut" prefWidth="112.79995346069336" text="RUT" />
-          <TableColumn fx:id="col_Nombre" prefWidth="273.0" text="Nombre" />
-            <TableColumn fx:id="col_Telefono" prefWidth="96.0" text="Teléfono" />
-            <TableColumn fx:id="col_idProducto" prefWidth="104.0" text="Producto" />
+          <TableColumn fx:id="col_Rut" prefWidth="129.60000324249268" text="RUT" />
+          <TableColumn fx:id="col_Nombre" prefWidth="312.8000030517578" text="Nombre" />
+            <TableColumn fx:id="col_Telefono" prefWidth="144.79998779296875" text="Teléfono" />
         </columns>
       </TableView>
       <Button fx:id="btn_Editar" layoutX="620.0" layoutY="79.0" mnemonicParsing="false" onAction="#editar" prefHeight="25.0" prefWidth="86.0" text="Editar" />
